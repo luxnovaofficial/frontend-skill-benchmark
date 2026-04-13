@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Cortex Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafbfc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .hero {
+            min-height: 100dvh;
+            padding: 2rem 1rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                grid-template-columns: 2fr 1fr;
+                padding: 4rem 2rem 6rem;
+                gap: 4rem;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 65ch;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .billing-toggle {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: #e2e8f0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .billing-toggle:active {
+            transform: scale(0.98);
+        }
+
+        .billing-toggle.annual {
+            background: #059669;
+        }
+
+        .toggle-switch {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            will-change: transform;
+        }
+
+        .billing-toggle.annual .toggle-switch {
+            transform: translateX(28px);
+        }
+
+        .discount-badge {
+            background: #dcfce7;
+            color: #059669;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .pricing-section {
+            padding: 4rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 640px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr 1.2fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .pricing-card {
+            background: white;
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 40px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            will-change: transform;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-card.popular {
+            border-color: #059669;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            transform: scale(1.05);
+            box-shadow: 0 24px 48px rgba(5, 150, 105, 0.12);
+        }
+
+        .pricing-card.popular::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #059669;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .price-period {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .original-price {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 1.25rem;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 2rem;
+            will-change: transform;
+        }
+
+        .cta-button:hover {
+            background: #334155;
+            transform: translateY(-1px);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .pricing-card.popular .cta-button {
+            background: #059669;
+        }
+
+        .pricing-card.popular .cta-button:hover {
+            background: #047857;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            background: #dcfce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .check-icon::before {
+            content: "";
+            width: 8px;
+            height: 5px;
+            border: 2px solid #059669;
+            border-top: none;
+            border-right: none;
+            transform: rotate(-45deg);
+            position: absolute;
+            top: 6px;
+            left: 5px;
+        }
+
+        .faq-section {
+            padding: 4rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.025em;
+        }
+
+        .faq-item {
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+
+        .faq-arrow {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 1.2rem;
+            color: #64748b;
+            will-change: transform;
+        }
+
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 767px) {
+            .pricing-card.popular {
+                transform: none;
+            }
+            
+            .pricing-grid {
+                gap: 1.5rem;
+            }
+            
+            .pricing-card {
+                padding: 2rem;
+            }
+        }
+
+        .hidden { 
+            display: none; 
+        }
+
+        @keyframes shimmer {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .discount-badge {
+            animation: shimmer 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pricing built for teams that move fast</h1>
+            <p>Clear, predictable costs for advanced machine intelligence. No hidden fees, no surprise overages. Pay for what you use and scale confidently as your business grows.</p>
+            
+            <div class="toggle-container">
+                <span id="monthlyLabel" style="font-weight: 600;">Monthly</span>
+                <div class="billing-toggle" id="billingToggle">
+                    <div class="toggle-switch"></div>
+                </div>
+                <span id="annualLabel" style="color: #64748b;">Annual</span>
+                <div class="discount-badge">Save 25%</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 class="plan-name">Explorer</h3>
+                <p class="plan-description">For small teams exploring AI-powered analytics and automated insights</p>
+                <div class="price">
+                    <span class="price-amount" id="starterPrice">$47</span>
+                    <span class="original-price hidden" id="starterOriginal">$63</span>
+                    <span class="price-period">/ month</span>
+                </div>
+                <button class="cta-button">Start 14-Day Trial</button>
+                <ul class="features-list">
+                    <li><span class="check-icon"></span>5 connected data sources</li>
+                    <li><span class="check-icon"></span>10 intelligence workflows</li>
+                    <li><span class="check-icon"></span>Real-time pattern detection</li>
+                    <li><span class="check-icon"></span>Email alerts & reports</li>
+                    <li><span class="check-icon"></span>60-day data history</li>
+                    <li><span class="check-icon"></span>Community support</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card popular">
+                <h3 class="plan-name">Intelligence</h3>
+                <p class="plan-description">Advanced ML capabilities for growing teams building predictive systems</p>
+                <div class="price">
+                    <span class="price-amount" id="proPrice">$127</span>
+                    <span class="original-price hidden" id="proOriginal">$169</span>
+                    <span class="price-period">/ month</span>
+                </div>
+                <button class="cta-button">Start 14-Day Trial</button>
+                <ul class="features-list">
+                    <li><span class="check-icon"></span>Unlimited data sources</li>
+                    <li><span class="check-icon"></span>Advanced neural networks</li>
+                    <li><span class="check-icon"></span>Custom model training</li>
+                    <li><span class="check-icon"></span>API access & webhooks</li>
+                    <li><span class="check-icon"></span>Team collaboration tools</li>
+                    <li><span class="check-icon"></span>Priority technical support</li>
+                    <li><span class="check-icon"></span>2-year data retention</li>
+                    <li><span class="check-icon"></span>Advanced security controls</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <h3 class="plan-name">Enterprise</h3>
+                <p class="plan-description">Mission-critical AI infrastructure with dedicated support and compliance</p>
+                <div class="price">
+                    <span class="price-amount" id="enterprisePrice">$397</span>
+                    <span class="original-price hidden" id="enterpriseOriginal">$529</span>
+                    <span class="price-period">/ month</span>
+                </div>
+                <button class="cta-button">Schedule Demo</button>
+                <ul class="features-list">
+                    <li><span class="check-icon"></span>Everything in Intelligence</li>
+                    <li><span class="check-icon"></span>Dedicated infrastructure</li>
+                    <li><span class="check-icon"></span>SOC 2 Type II compliance</li>
+                    <li><span class="check-icon"></span>Custom deployment options</li>
+                    <li><span class="check-icon"></span>99.9% uptime guarantee</li>
+                    <li><span class="check-icon"></span>24/7 phone & chat support</li>
+                    <li><span class="check-icon"></span>Unlimited data retention</li>
+                    <li><span class="check-icon"></span>White-label options</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 class="faq-title">Questions about pricing?</h2>
+        
+        <div class="faq-item">
+            <button class="faq-question">
+                How do you calculate usage for model training?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Usage is measured by compute hours for model training and inference calls. Each plan includes generous allowances, and you'll receive alerts before reaching limits. Overage billing only applies if you exceed your plan's allocation.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I migrate my existing models and data?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Yes, we provide free migration assistance for teams switching from other platforms. Our technical team will help transfer your trained models, data pipelines, and configuration settings during your first 30 days.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What happens if I exceed my plan limits?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    We'll notify you when approaching 80% of your limits. If exceeded, you can either upgrade your plan or pay overage fees. Processing continues uninterrupted, and we'll work with you to find the most cost-effective solution.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Do you offer specialized pricing for startups?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Early-stage startups with under $1M in funding can apply for our Founder Program, which includes 6 months of Intelligence plan features at Explorer pricing. Apply through our startup application with your funding details.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Is there a commitment required for annual billing?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Annual plans require a 12-month commitment but offer significant savings. You can still upgrade during the term, and we'll prorate the difference. Downgrading is available at your next renewal date.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How does enterprise deployment work?
+                <span class="faq-arrow">↓</span>
+            </button>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    Enterprise customers can choose cloud, on-premises, or hybrid deployment. We handle the complete setup process, including security configuration, compliance validation, and team training during a structured 4-week onboarding period.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const billingToggle = document.getElementById('billingToggle');
+        const monthlyLabel = document.getElementById('monthlyLabel');
+        const annualLabel = document.getElementById('annualLabel');
+        
+        const starterPrice = document.getElementById('starterPrice');
+        const starterOriginal = document.getElementById('starterOriginal');
+        const proPrice = document.getElementById('proPrice');
+        const proOriginal = document.getElementById('proOriginal');
+        const enterprisePrice = document.getElementById('enterprisePrice');
+        const enterpriseOriginal = document.getElementById('enterpriseOriginal');
+
+        let isAnnual = false;
+
+        const pricing = {
+            monthly: {
+                starter: 47,
+                pro: 127,
+                enterprise: 397
+            },
+            annual: {
+                starter: 35,
+                pro: 95,
+                enterprise: 298
+            }
+        };
+
+        function updatePricing() {
+            if (isAnnual) {
+                starterPrice.textContent = `$${pricing.annual.starter}`;
+                starterOriginal.textContent = `$${pricing.monthly.starter}`;
+                starterOriginal.classList.remove('hidden');
+                
+                proPrice.textContent = `$${pricing.annual.pro}`;
+                proOriginal.textContent = `$${pricing.monthly.pro}`;
+                proOriginal.classList.remove('hidden');
+                
+                enterprisePrice.textContent = `$${pricing.annual.enterprise}`;
+                enterpriseOriginal.textContent = `$${pricing.monthly.enterprise}`;
+                enterpriseOriginal.classList.remove('hidden');
+
+                monthlyLabel.style.color = '#64748b';
+                monthlyLabel.style.fontWeight = '400';
+                annualLabel.style.color = '#1e293b';
+                annualLabel.style.fontWeight = '600';
+            } else {
+                starterPrice.textContent = `$${pricing.monthly.starter}`;
+                starterOriginal.classList.add('hidden');
+                
+                proPrice.textContent = `$${pricing.monthly.pro}`;
+                proOriginal.classList.add('hidden');
+                
+                enterprisePrice.textContent = `$${pricing.monthly.enterprise}`;
+                enterpriseOriginal.classList.add('hidden');
+
+                monthlyLabel.style.color = '#1e293b';
+                monthlyLabel.style.fontWeight = '600';
+                annualLabel.style.color = '#64748b';
+                annualLabel.style.fontWeight = '400';
+            }
+        }
+
+        billingToggle.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            billingToggle.classList.toggle('annual');
+            updatePricing();
+        });
+
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                faqItems.forEach(faqItem => {
+                    faqItem.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        updatePricing();
+    </script>
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kira Chen - Senior Frontend Designer & Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #525252;
+            --text-tertiary: #737373;
+            --accent: #059669;
+            --accent-light: #d1fae5;
+            --border: #e5e7eb;
+            --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-large: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            min-height: 100dvh;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #f7f7f7 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(2rem);
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 65ch;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+            background: #047857;
+        }
+
+        .hero-cta:active {
+            transform: translateY(-1px);
+        }
+
+        .hero-visual {
+            opacity: 0;
+            transform: translateY(2rem);
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            transform: rotate(-5deg);
+        }
+
+        .visual-card {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-medium);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .visual-card:nth-child(2) {
+            transform: translateY(2rem);
+            animation-delay: -3s;
+        }
+
+        .visual-card:nth-child(3) {
+            animation-delay: -1.5s;
+        }
+
+        .visual-card:nth-child(4) {
+            transform: translateY(2rem);
+            animation-delay: -4.5s;
+        }
+
+        .card-header {
+            width: 100%;
+            height: 0.75rem;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .card-line {
+            height: 0.5rem;
+            background: var(--border);
+            border-radius: 0.25rem;
+        }
+
+        .card-line:first-child {
+            width: 80%;
+        }
+
+        .card-line:nth-child(2) {
+            width: 60%;
+        }
+
+        .card-line:last-child {
+            width: 70%;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            max-width: 60ch;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(2rem);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .project-card:hover {
+            transform: translateY(-0.5rem);
+            box-shadow: var(--shadow-large);
+        }
+
+        .project-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .project-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 16rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #10b981 50%, var(--accent-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20c0 5.5-4.5 10-10 10s-10-4.5-10-10 4.5-10 10-10 10 4.5 10 10zm10 0c0 5.5-4.5 10-10 10s-10-4.5-10-10 4.5-10 10-10 10 4.5 10 10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .metrics-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .metric {
+            opacity: 0;
+            transform: translateY(1rem);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .metric:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .metric:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .metric:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .metric-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(2rem);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .process-step:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .process-step:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .step-icon {
+            width: 4rem;
+            height: 4rem;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            max-width: 30ch;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-subtle);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(2rem);
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        .testimonial-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, #10b981 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            font-weight: 600;
+        }
+
+        .author-title {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--text-primary) 0%, #262626 100%);
+            color: white;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-subtitle {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .contact-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .contact-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+            background: #047857;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-0.5rem);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 4rem;
+            }
+
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .section {
+                padding: 6rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title">Crafting digital experiences that bridge design and code</h1>
+                    <p class="hero-subtitle">I'm Kira Chen, a senior frontend designer-developer who transforms complex ideas into elegant, performant interfaces that users love and teams can maintain.</p>
+                    <a href="#contact" class="hero-cta">
+                        <span>Let's collaborate</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-grid">
+                        <div class="visual-card">
+                            <div class="card-header"></div>
+                            <div class="card-content">
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                            </div>
+                        </div>
+                        <div class="visual-card">
+                            <div class="card-header"></div>
+                            <div class="card-content">
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                            </div>
+                        </div>
+                        <div class="visual-card">
+                            <div class="card-header"></div>
+                            <div class="card-content">
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                            </div>
+                        </div>
+                        <div class="visual-card">
+                            <div class="card-header"></div>
+                            <div class="card-content">
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                                <div class="card-line"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Selected Projects</h2>
+                <p class="section-subtitle">A curated collection of recent work spanning fintech platforms, healthcare applications, and developer tools.</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <svg width="60" height="60" fill="white" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="white" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+                            <path d="M12 22V12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M22 7L12 12L2 7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Meridian Trading Platform</h3>
+                        <p class="project-description">Complete redesign and development of a real-time trading interface used by 15,000+ professional traders daily.</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">WebSocket</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <svg width="60" height="60" fill="white" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="16" rx="2" stroke="white" stroke-width="1.5" fill="none"/>
+                            <path d="M7 8h10M7 12h7M7 16h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">CareFlow Patient Portal</h3>
+                        <p class="project-description">HIPAA-compliant patient management system serving 50+ healthcare facilities with intuitive appointment booking.</p>
+                        <div class="project-tags">
+                            <span class="tag">Next.js</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <svg width="60" height="60" fill="white" viewBox="0 0 24 24">
+                            <path d="M10 2v20M14 2v20M4 7h16M4 17h16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">DevTools Analytics Suite</h3>
+                        <p class="project-description">Performance monitoring dashboard that helps engineering teams optimize applications through real-time insights.</p>
+                        <div class="project-tags">
+                            <span class="tag">Vue.js</span>
+                            <span class="tag">D3.js</span>
+                            <span class="tag">GraphQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="section metrics-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span class="metric-number">47</span>
+                    <div class="metric-label">Products Launched</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">2.3M</span>
+                    <div class="metric-label">Active Users</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">98.7%</span>
+                    <div class="metric-label">Uptime Achieved</div>
+                </div>
+                <div class="metric">
+                    <span class="metric-number">5.2s</span>
+                    <div class="metric-label">Avg Load Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">My Approach</h2>
+                <p class="section-subtitle">A systematic process that balances user needs, technical constraints, and business objectives.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-icon">1</div>
+                    <h3 class="step-title">Discovery & Research</h3>
+                    <p class="step-description">Deep-dive into user behavior, technical requirements, and competitive landscape to identify opportunities.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">2</div>
+                    <h3 class="step-title">Design & Prototype</h3>
+                    <p class="step-description">Create high-fidelity prototypes that validate concepts and establish design systems for scalability.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">3</div>
+                    <h3 class="step-title">Build & Optimize</h3>
+                    <p class="step-description">Develop performant, accessible interfaces with continuous testing and performance monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="section">
+        <div class="container">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Kira transformed our complex data platform into something our users actually enjoy using. Her ability to bridge design thinking with technical excellence is remarkable."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MR</div>
+                    <div class="author-info">
+                        <div class="author-name">Marcus Rodriguez</div>
+                        <div class="author-title">VP of Product, DataFlow Systems</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Ready to build something exceptional?</h2>
+                <p class="contact-subtitle">I'm currently available for select projects and consulting opportunities.</p>
+                <a href="mailto:kira.chen@example.com" class="contact-cta">
+                    <span>Start a conversation</span>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 7.89a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add intersection observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.project-card, .metric, .process-step, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add some hover effects and micro-interactions
+        document.querySelectorAll('.project-card, .hero-cta, .contact-cta').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = this.classList.contains('project-card') ? 'translateY(-0.5rem)' : 'translateY(-2px)';
+            });
+
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Counter animation for metrics
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    if (target > 1000000) {
+                        element.textContent = (start / 1000000).toFixed(1) + 'M';
+                    } else if (target > 1000) {
+                        element.textContent = (start / 1000).toFixed(0) + 'k';
+                    } else if (target % 1 !== 0) {
+                        element.textContent = start.toFixed(1) + '%';
+                    } else {
+                        element.textContent = Math.floor(start);
+                    }
+                }
+            }, 16);
+        }
+
+        // Trigger counter animations when metrics section comes into view
+        const metricsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.metric-number');
+                    numbers.forEach((number, index) => {
+                        setTimeout(() => {
+                            const text = number.textContent;
+                            let target;
+                            
+                            if (text.includes('M')) {
+                                target = parseFloat(text) * 1000000;
+                                setTimeout(() => animateCounter(number, target), index * 200);
+                            } else if (text.includes('%')) {
+                                target = parseFloat(text);
+                                setTimeout(() => animateCounter(number, target), index * 200);
+                            } else if (text.includes('s')) {
+                                target = parseFloat(text);
+                                setTimeout(() => animateCounter(number, target), index * 200);
+                            } else {
+                                target = parseInt(text);
+                                setTimeout(() => animateCounter(number, target), index * 200);
+                            }
+                        }, 500);
+                    });
+                    metricsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const metricsSection = document.querySelector('.metrics-section');
+        if (metricsSection) {
+            metricsObserver.observe(metricsSection);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenflow - Get Started</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-300: #d4d4d8;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-50: #ecfdf5;
+            --red-500: #ef4444;
+            --red-50: #fef2f2;
+        }
+
+        body {
+            font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--zinc-50);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100dvh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Panel - Brand Area */
+        .brand-panel {
+            background: linear-gradient(135deg, var(--zinc-900) 0%, var(--zinc-800) 100%);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .brand-panel {
+                display: none;
+            }
+        }
+
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="80" cy="40" r="0.5" fill="%23ffffff" opacity="0.1"/><circle cx="40" cy="80" r="1.5" fill="%23ffffff" opacity="0.05"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .brand-header {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--emerald-500);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-content h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .brand-content p {
+            color: var(--zinc-400);
+            font-size: 1.125rem;
+            line-height: 1.7;
+            max-width: 24rem;
+        }
+
+        .brand-features {
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0.2s; }
+        .feature-item:nth-child(2) { animation-delay: 0.4s; }
+        .feature-item:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--emerald-500);
+        }
+
+        .feature-text {
+            color: var(--zinc-300);
+            font-size: 0.9375rem;
+            font-weight: 500;
+        }
+
+        /* Right Panel - Form Area */
+        .form-panel {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-panel {
+                padding: 2rem 1.5rem;
+                min-height: 100dvh;
+            }
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            margin-bottom: 3rem;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--zinc-200);
+            z-index: 1;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            height: 2px;
+            background: var(--emerald-500);
+            z-index: 2;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: width;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--zinc-200);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--zinc-500);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .step-circle.active,
+        .step-circle.completed {
+            border-color: var(--emerald-500);
+            background: var(--emerald-500);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--zinc-600);
+            text-align: center;
+            max-width: 80px;
+            line-height: 1.3;
+        }
+
+        /* Form Steps */
+        .step-content {
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none;
+        }
+
+        .step-content.active {
+            opacity: 1;
+            transform: translateX(0);
+            display: block;
+        }
+
+        .step-header {
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--zinc-900);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .step-description {
+            font-size: 1rem;
+            color: var(--zinc-600);
+            line-height: 1.6;
+            max-width: 28rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--zinc-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--zinc-300);
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+            background: white;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--emerald-500);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-input.error {
+            border-color: var(--red-500);
+        }
+
+        .error-message {
+            color: var(--red-500);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.2s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .select-option {
+            padding: 1.25rem;
+            border: 2px solid var(--zinc-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: white;
+            text-align: left;
+        }
+
+        .select-option:hover {
+            border-color: var(--emerald-500);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .select-option.selected {
+            border-color: var(--emerald-500);
+            background: var(--emerald-50);
+            transform: translateY(-1px);
+        }
+
+        .option-title {
+            font-weight: 600;
+            color: var(--zinc-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .option-description {
+            font-size: 0.875rem;
+            color: var(--zinc-600);
+            line-height: 1.4;
+        }
+
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 2px solid var(--zinc-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background: white;
+        }
+
+        .checkbox-option:hover {
+            border-color: var(--emerald-500);
+            transform: translateY(-1px);
+        }
+
+        .checkbox-option.selected {
+            border-color: var(--emerald-500);
+            background: var(--emerald-50);
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--zinc-300);
+            border-radius: 4px;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-option.selected .custom-checkbox {
+            border-color: var(--emerald-500);
+            background: var(--emerald-500);
+        }
+
+        .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 0px;
+            width: 6px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .checkbox-option.selected .custom-checkbox::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        /* Review Section */
+        .review-section {
+            margin-bottom: 2rem;
+        }
+
+        .review-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--zinc-900);
+            margin-bottom: 1rem;
+        }
+
+        .review-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .review-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--zinc-50);
+            border-radius: 8px;
+            border: 1px solid var(--zinc-200);
+        }
+
+        .review-label {
+            font-weight: 500;
+            color: var(--zinc-600);
+        }
+
+        .review-value {
+            color: var(--zinc-900);
+            font-weight: 600;
+        }
+
+        .edit-button {
+            background: none;
+            border: none;
+            color: var(--emerald-600);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .edit-button:hover {
+            background: var(--emerald-50);
+        }
+
+        /* Success State */
+        .success-content {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--emerald-500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0) rotate(180deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .success-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* Navigation Buttons */
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            outline: none;
+            will-change: transform;
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--emerald-500);
+            color: white;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--emerald-600);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background: var(--zinc-300);
+            color: var(--zinc-500);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--zinc-700);
+            border: 1px solid var(--zinc-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--zinc-50);
+            border-color: var(--zinc-400);
+            transform: translateY(-1px);
+        }
+
+        /* Loading State */
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Welcome Step Specific */
+        .welcome-content {
+            text-align: left;
+        }
+
+        .welcome-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--zinc-900);
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-description {
+            font-size: 1.125rem;
+            color: var(--zinc-600);
+            line-height: 1.7;
+            max-width: 28rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 640px) {
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .step-title {
+                font-size: 1.75rem;
+            }
+            
+            .select-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Brand Panel -->
+        <div class="brand-panel">
+            <div class="brand-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Zenflow</span>
+                </div>
+                
+                <div class="brand-content">
+                    <h1>Build better,<br>ship faster</h1>
+                    <p>Transform your development workflow with intelligent automation and seamless team collaboration.</p>
+                </div>
+            </div>
+            
+            <div class="brand-features">
+                <div class="feature-item">
+                    <svg class="feature-icon" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                    </svg>
+                    <span class="feature-text">Intelligent code analysis</span>
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                    </svg>
+                    <span class="feature-text">Real-time collaboration</span>
+                </div>
+                <div class="feature-item">
+                    <svg class="feature-icon" viewBox="0 0 20 20">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                    </svg>
+                    <span class="feature-text">Automated deployment</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="form-panel">
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="progress-line" id="progressLine"></div>
+                    <div class="progress-step">
+                        <div class="step-circle active">1</div>
+                        <div class="step-label">Welcome</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Profile</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Workspace</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Goals</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">Review</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-circle">6</div>
+                        <div class="step-label">Done</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Welcome -->
+            <div class="step-content active" id="step1">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Welcome to Zenflow</h2>
+                    <p class="welcome-description">
+                        Let's get your workspace set up in just a few steps. We'll personalize your experience to match your development workflow and team needs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 2: Profile Details -->
+            <div class="step-content" id="step2">
+                <div class="step-header">
+                    <h2 class="step-title">Tell us about yourself</h2>
+                    <p class="step-description">
+                        Help us customize your experience by sharing some basic information.
+                    </p>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input class="form-input" type="text" id="firstName" name="firstName" required>
+                            <div class="error-message" id="firstNameError">First name is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input class="form-input" type="text" id="lastName" name="lastName" required>
+                            <div class="error-message" id="lastNameError">Last name is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-input" type="email" id="email" name="email" required>
+                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="jobTitle">Job Title</label>
+                        <input class="form-input" type="text" id="jobTitle" name="jobTitle" placeholder="e.g., Senior Software Engineer">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 3: Workspace Setup -->
+            <div class="step-content" id="step3">
+                <div class="step-header">
+                    <h2 class="step-title">Set up your workspace</h2>
+                    <p class="step-description">
+                        Choose how you'll be using Zenflow and tell us about your organization.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">What's your role?</label>
+                    <div class="select-grid">
+                        <div class="select-option" data-value="developer">
+                            <div class="option-title">Developer</div>
+                            <div class="option-description">I write and maintain code</div>
+                        </div>
+                        <div class="select-option" data-value="lead">
+                            <div class="option-title">Tech Lead</div>
+                            <div class="option-description">I lead development teams</div>
+                        </div>
+                        <div class="select-option" data-value="manager">
+                            <div class="option-title">Engineering Manager</div>
+                            <div class="option-description">I manage engineering teams</div>
+                        </div>
+                        <div class="select-option" data-value="architect">
+                            <div class="option-title">Software Architect</div>
+                            <div class="option-description">I design system architecture</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="companyName">Company Name</label>
+                    <input class="form-input" type="text" id="companyName" name="companyName" placeholder="e.g., Stellar Dynamics">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Team Size</label>
+                    <div class="select-grid">
+                        <div class="select-option" data-value="solo">
+                            <div class="option-title">Just me</div>
+                            <div class="option-description">Solo developer</div>
+                        </div>
+                        <div class="select-option" data-value="small">
+                            <div class="option-title">2-10 people</div>
+                            <div class="option-description">Small team</div>
+                        </div>
+                        <div class="select-option" data-value="medium">
+                            <div class="option-title">11-50 people</div>
+                            <div class="option-description">Growing team</div>
+                        </div>
+                        <div class="select-option" data-value="large">
+                            <div class="option-title">50+ people</div>
+                            <div class="option-description">Large organization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Goals & Preferences -->
+            <div class="step-content" id="step4">
+                <div class="step-header">
+                    <h2 class="step-title">What are your goals?</h2>
+                    <p class="step-description">
+                        Select the areas where you'd like Zenflow to help improve your workflow.
+                    </p>
+                </div>
+
+                <div class="checkbox-grid">
+                    <div class="checkbox-option" data-value="ci-cd">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Improve CI/CD Pipeline</div>
+                            <div class="option-description">Faster builds and more reliable deployments</div>
+                        </div>
+                    </div>
+                    <div class="checkbox-option" data-value="code-quality">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Enhance Code Quality</div>
+                            <div class="option-description">Better code reviews and automated analysis</div>
+                        </div>
+                    </div>
+                    <div class="checkbox-option" data-value="collaboration">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Better Team Collaboration</div>
+                            <div class="option-description">Improved communication and knowledge sharing</div>
+                        </div>
+                    </div>
+                    <div class="checkbox-option" data-value="productivity">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Increase Productivity</div>
+                            <div class="option-description">Automate repetitive tasks and workflows</div>
+                        </div>
+                    </div>
+                    <div class="checkbox-option" data-value="monitoring">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Better Monitoring</div>
+                            <div class="option-description">Real-time insights and performance metrics</div>
+                        </div>
+                    </div>
+                    <div class="checkbox-option" data-value="scaling">
+                        <div class="custom-checkbox"></div>
+                        <div>
+                            <div class="option-title">Scale Infrastructure</div>
+                            <div class="option-description">Handle growth and improve performance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Review -->
+            <div class="step-content" id="step5">
+                <div class="step-header">
+                    <h2 class="step-title">Review your setup</h2>
+                    <p class="step-description">
+                        Please review your information before we create your workspace.
+                    </p>
+                </div>
+
+                <div class="review-section">
+                    <h3 class="review-title">Personal Information</h3>
+                    <div class="review-grid">
+                        <div class="review-item">
+                            <span class="review-label">Name</span>
+                            <span class="review-value" id="reviewName">-</span>
+                            <button class="edit-button" onclick="goToStep(2)">Edit</button>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Email</span>
+                            <span class="review-value" id="reviewEmail">-</span>
+                            <button class="edit-button" onclick="goToStep(2)">Edit</button>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Job Title</span>
+                            <span class="review-value" id="reviewJobTitle">-</span>
+                            <button class="edit-button" onclick="goToStep(2)">Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3 class="review-title">Workspace</h3>
+                    <div class="review-grid">
+                        <div class="review-item">
+                            <span class="review-label">Role</span>
+                            <span class="review-value" id="reviewRole">-</span>
+                            <button class="edit-button" onclick="goToStep(3)">Edit</button>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Company</span>
+                            <span class="review-value" id="reviewCompany">-</span>
+                            <button class="edit-button" onclick="goToStep(3)">Edit</button>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label">Team Size</span>
+                            <span class="review-value" id="reviewTeamSize">-</span>
+                            <button class="edit-button" onclick="goToStep(3)">Edit</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3 class="review-title">Selected Goals</h3>
+                    <div class="review-grid" id="reviewGoals">
+                        <!-- Goals will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6: Completion -->
+            <div class="step-content" id="step6">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 20 20">
+                            <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+                        </svg>
+                    </div>
+                    <h2 class="step-title">Welcome to Zenflow!</h2>
+                    <p class="step-description">
+                        Your workspace is being set up. We'll send you an email when everything is ready. 
+                        In the meantime, check out our documentation to get started.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="step-navigation">
+                <button class="btn btn-secondary" id="backBtn" onclick="previousStep()" style="visibility: hidden;">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/>
+                    </svg>
+                    Back
+                </button>
+                
+                <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                    <span id="nextBtnText">Get Started</span>
+                    <svg id="nextBtnIcon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/>
+                    </svg>
+                    <div id="nextBtnLoader" class="loading-spinner" style="display: none;"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 6;
+        const formData = {};
+
+        // Initialize the onboarding flow
+        function init() {
+            updateProgress();
+            updateButtonStates();
+        }
+
+        // Progress indicator update
+        function updateProgress() {
+            const progressLine = document.getElementById('progressLine');
+            const stepCircles = document.querySelectorAll('.step-circle');
+            
+            // Calculate progress percentage
+            const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progressLine.style.width = progressPercent + '%';
+            
+            // Update step circles
+            stepCircles.forEach((circle, index) => {
+                const stepNumber = index + 1;
+                circle.classList.remove('active', 'completed');
+                
+                if (stepNumber < currentStep) {
+                    circle.classList.add('completed');
+                    circle.innerHTML = '<svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z"/></svg>';
+                } else if (stepNumber === currentStep) {
+                    circle.classList.add('active');
+                    circle.textContent = stepNumber;
+                } else {
+                    circle.textContent = stepNumber;
+                }
+            });
+        }
+
+        // Show/hide step content
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step-content').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            setTimeout(() => {
+                document.getElementById(`step${stepNumber}`).classList.add('active');
+            }, 150);
+        }
+
+        // Update button states
+        function updateButtonStates() {
+            const backBtn = document.getElementById('backBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const nextBtnText = document.getElementById('nextBtnText');
+            
+            // Back button visibility
+            if (currentStep === 1 || currentStep === totalSteps) {
+                backBtn.style.visibility = 'hidden';
+            } else {
+                backBtn.style.visibility = 'visible';
+            }
+            
+            // Next button text
+            switch(currentStep) {
+                case 1:
+                    nextBtnText.textContent = 'Get Started';
+                    break;
+                case totalSteps - 1:
+                    nextBtnText.textContent = 'Create Workspace';
+                    break;
+                case totalSteps:
+                    nextBtnText.textContent = 'Go to Dashboard';
+                    break;
+                default:
+                    nextBtnText.textContent = 'Continue';
+            }
+            
+            // Validate current step
+            validateCurrentStep();
+        }
+
+        // Validate current step
+        function validateCurrentStep() {
+            const nextBtn = document.getElementById('nextBtn');
+            let isValid = true;
+            
+            switch(currentStep) {
+                case 2:
+                    isValid = validateProfileForm();
+                    break;
+                case 3:
+                    isValid = validateWorkspaceForm();
+                    break;
+                case 4:
+                    isValid = validateGoalsForm();
+                    break;
+                default:
+                    isValid = true;
+            }
+            
+            nextBtn.disabled = !isValid;
+        }
+
+        // Profile form validation
+        function validateProfileForm() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            let isValid = true;
+            
+            // Validate first name
+            if (!firstName) {
+                showError('firstName', 'firstNameError');
+                isValid = false;
+            } else {
+                hideError('firstName', 'firstNameError');
+            }
+            
+            // Validate last name
+            if (!lastName) {
+                showError('lastName', 'lastNameError');
+                isValid = false;
+            } else {
+                hideError('lastName', 'lastNameError');
+            }
+            
+            // Validate email
+            if (!email || !isValidEmail(email)) {
+                showError('email', 'emailError');
+                isValid = false;
+            } else {
+                hideError('email', 'emailError');
+            }
+            
+            return isValid;
+        }
+
+        // Workspace form validation
+        function validateWorkspaceForm() {
+            const selectedRole = document.querySelector('.select-option[data-name="role"].selected');
+            const selectedTeamSize = document.querySelector('.select-option[data-name="teamSize"].selected');
+            
+            return selectedRole && selectedTeamSize;
+        }
+
+        // Goals form validation
+        function validateGoalsForm() {
+            const selectedGoals = document.querySelectorAll('#step4 .checkbox-option.selected');
+            return selectedGoals.length > 0;
+        }
+
+        // Show error state
+        function showError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            
+            input.classList.add('error');
+            error.classList.add('show');
+        }
+
+        // Hide error state
+        function hideError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            
+            input.classList.remove('error');
+            error.classList.remove('show');
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Go to specific step
+        function goToStep(stepNumber) {
+            if (stepNumber >= 1 && stepNumber <= totalSteps) {
+                currentStep = stepNumber;
+                showStep(currentStep);
+                updateProgress();
+                updateButtonStates();
+            }
+        }
+
+        // Next step handler
+        function nextStep() {
+            if (currentStep < totalSteps && !document.getElementById('nextBtn').disabled) {
+                // Save current step data
+                saveCurrentStepData();
+                
+                if (currentStep === totalSteps - 1) {
+                    // Show loading before creating workspace
+                    showLoading();
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        hideLoading();
+                        currentStep++;
+                        showStep(currentStep);
+                        updateProgress();
+                        updateButtonStates();
+                        populateReviewData();
+                    }, 2000);
+                } else {
+                    currentStep++;
+                    showStep(currentStep);
+                    updateProgress();
+                    updateButtonStates();
+                    
+                    if (currentStep === 5) {
+                        populateReviewData();
+                    }
+                }
+            } else if (currentStep === totalSteps) {
+                // Final step - go to dashboard (simulate)
+                window.location.href = '#dashboard';
+            }
+        }
+
+        // Previous step handler
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateProgress();
+                updateButtonStates();
+            }
+        }
+
+        // Save current step data
+        function saveCurrentStepData() {
+            switch(currentStep) {
+                case 2:
+                    formData.firstName = document.getElementById('firstName').value.trim();
+                    formData.lastName = document.getElementById('lastName').value.trim();
+                    formData.email = document.getElementById('email').value.trim();
+                    formData.jobTitle = document.getElementById('jobTitle').value.trim();
+                    break;
+                case 3:
+                    formData.role = document.querySelector('.select-option[data-name="role"].selected')?.dataset.value || '';
+                    formData.companyName = document.getElementById('companyName').value.trim();
+                    formData.teamSize = document.querySelector('.select-option[data-name="teamSize"].selected')?.dataset.value || '';
+                    break;
+                case 4:
+                    const selectedGoals = Array.from(document.querySelectorAll('#step4 .checkbox-option.selected'))
+                        .map(el => el.dataset.value);
+                    formData.goals = selectedGoals;
+                    break;
+            }
+        }
+
+        // Populate review data
+        function populateReviewData() {
+            // Personal information
+            document.getElementById('reviewName').textContent = `${formData.firstName} ${formData.lastName}`;
+            document.getElementById('reviewEmail').textContent = formData.email;
+            document.getElementById('reviewJobTitle').textContent = formData.jobTitle || 'Not specified';
+            
+            // Workspace
+            const roleLabels = {
+                'developer': 'Developer',
+                'lead': 'Tech Lead',
+                'manager': 'Engineering Manager',
+                'architect': 'Software Architect'
+            };
+            document.getElementById('reviewRole').textContent = roleLabels[formData.role] || 'Not selected';
+            document.getElementById('reviewCompany').textContent = formData.companyName || 'Not specified';
+            
+            const teamSizeLabels = {
+                'solo': 'Just me',
+                'small': '2-10 people',
+                'medium': '11-50 people',
+                'large': '50+ people'
+            };
+            document.getElementById('reviewTeamSize').textContent = teamSizeLabels[formData.teamSize] || 'Not selected';
+            
+            // Goals
+            const goalLabels = {
+                'ci-cd': 'Improve CI/CD Pipeline',
+                'code-quality': 'Enhance Code Quality',
+                'collaboration': 'Better Team Collaboration',
+                'productivity': 'Increase Productivity',
+                'monitoring': 'Better Monitoring',
+                'scaling': 'Scale Infrastructure'
+            };
+            
+            const reviewGoalsContainer = document.getElementById('reviewGoals');
+            reviewGoalsContainer.innerHTML = '';
+            
+            if (formData.goals && formData.goals.length > 0) {
+                formData.goals.forEach(goalValue => {
+                    const goalItem = document.createElement('div');
+                    goalItem.className = 'review-item';
+                    goalItem.innerHTML = `
+                        <span class="review-value">${goalLabels[goalValue]}</span>
+                        <button class="edit-button" onclick="goToStep(4)">Edit</button>
+                    `;
+                    reviewGoalsContainer.appendChild(goalItem);
+                });
+            } else {
+                reviewGoalsContainer.innerHTML = '<div class="review-item"><span class="review-value">No goals selected</span><button class="edit-button" onclick="goToStep(4)">Edit</button></div>';
+            }
+        }
+
+        // Show loading state
+        function showLoading() {
+            const nextBtnText = document.getElementById('nextBtnText');
+            const nextBtnIcon = document.getElementById('nextBtnIcon');
+            const nextBtnLoader = document.getElementById('nextBtnLoader');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            nextBtnText.textContent = 'Creating workspace...';
+            nextBtnIcon.style.display = 'none';
+            nextBtnLoader.style.display = 'block';
+            nextBtn.disabled = true;
+        }
+
+        // Hide loading state
+        function hideLoading() {
+            const nextBtnText = document.getElementById('nextBtnText');
+            const nextBtnIcon = document.getElementById('nextBtnIcon');
+            const nextBtnLoader = document.getElementById('nextBtnLoader');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            nextBtnIcon.style.display = 'block';
+            nextBtnLoader.style.display = 'none';
+            nextBtn.disabled = false;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Form input listeners for validation
+            const formInputs = document.querySelectorAll('.form-input');
+            formInputs.forEach(input => {
+                input.addEventListener('input', validateCurrentStep);
+                input.addEventListener('blur', validateCurrentStep);
+            });
+            
+            // Select option handlers
+            const selectOptions = document.querySelectorAll('.select-option');
+            selectOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const group = this.closest('.select-grid');
+                    const groupName = this.getAttribute('data-value');
+                    
+                    // For workspace step, handle role and team size separately
+                    if (group.closest('#step3')) {
+                        const isRole = this.closest('.form-group').querySelector('label').textContent.includes('role');
+                        const dataName = isRole ? 'role' : 'teamSize';
+                        this.setAttribute('data-name', dataName);
+                        
+                        // Remove selected from same group
+                        group.querySelectorAll(`.select-option[data-name="${dataName}"]`).forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                    } else {
+                        // Remove selected from all options in group
+                        group.querySelectorAll('.select-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                    }
+                    
+                    this.classList.add('selected');
+                    validateCurrentStep();
+                });
+            });
+            
+            // Checkbox option handlers
+            const checkboxOptions = document.querySelectorAll('.checkbox-option');
+            checkboxOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    validateCurrentStep();
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !document.getElementById('nextBtn').disabled) {
+                    nextStep();
+                } else if (e.key === 'Escape' && currentStep > 1 && currentStep < totalSteps) {
+                    previousStep();
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            init();
+            setupEventListeners();
+        });
+    </script>
+</body>
+</html>

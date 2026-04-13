@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Design System Variables */
+        :root {
+            --color-primary: #1a365d;
+            --color-primary-light: #2d5a87;
+            --color-success: #28a745;
+            --color-error: #dc3545;
+            --color-warning: #ffc107;
+            
+            --color-text-primary: #1a202c;
+            --color-text-secondary: #4a5568;
+            --color-text-muted: #718096;
+            
+            --color-bg-primary: #ffffff;
+            --color-bg-secondary: #f7fafc;
+            --color-bg-muted: #edf2f7;
+            
+            --color-border-default: #e2e8f0;
+            --color-border-focus: #3182ce;
+            
+            --spacing-xs: 0.25rem;   /* 4px */
+            --spacing-sm: 0.5rem;    /* 8px */
+            --spacing-md: 1rem;      /* 16px */
+            --spacing-lg: 1.5rem;    /* 24px */
+            --spacing-xl: 2rem;      /* 32px */
+            --spacing-2xl: 3rem;     /* 48px */
+            
+            --radius-sm: 0.25rem;    /* 4px */
+            --radius-md: 0.5rem;     /* 8px */
+            --radius-lg: 0.75rem;    /* 12px */
+            
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
+            
+            --transition-fast: 150ms ease-in-out;
+            --transition-normal: 250ms ease-in-out;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        /* Main Container */
+        .onboarding-container {
+            width: 100%;
+            max-width: 24rem; /* 384px */
+            background: var(--color-bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .onboarding-header {
+            padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+            text-align: center;
+            border-bottom: 1px solid var(--color-border-default);
+        }
+
+        .onboarding-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .onboarding-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border-default);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .progress-step.completed {
+            background-color: var(--color-success);
+            color: white;
+        }
+
+        .progress-step.active {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .progress-step.pending {
+            background-color: var(--color-bg-muted);
+            color: var(--color-text-muted);
+        }
+
+        .progress-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            width: calc(100% - 1rem);
+            height: 2px;
+            background-color: var(--color-bg-muted);
+            transform: translateY(-50%);
+            transition: var(--transition-normal);
+        }
+
+        .progress-step.completed:not(:last-child)::after {
+            background-color: var(--color-success);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0.25rem;
+            background-color: var(--color-bg-muted);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--color-primary);
+            transition: width var(--transition-normal);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Form Styles */
+        .onboarding-content {
+            padding: var(--spacing-lg);
+            min-height: 20rem;
+        }
+
+        .form-step {
+            display: none;
+            opacity: 0;
+            transform: translateX(1rem);
+            transition: all var(--transition-normal);
+        }
+
+        .form-step.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            background-color: var(--color-bg-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-border-focus);
+            box-shadow: 0 0 0 3px rgb(49 130 206 / 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--color-error);
+        }
+
+        .form-input.error:focus {
+            box-shadow: 0 0 0 3px rgb(220 53 69 / 0.1);
+        }
+
+        .form-error {
+            color: var(--color-error);
+            font-size: 0.75rem;
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .form-error.visible {
+            display: block;
+            animation: slideDown var(--transition-fast);
+        }
+
+        /* Password Strength Indicator */
+        .password-strength {
+            margin-top: var(--spacing-sm);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .password-strength.visible {
+            opacity: 1;
+        }
+
+        .strength-bar {
+            height: 0.25rem;
+            background-color: var(--color-bg-muted);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-xs);
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all var(--transition-normal);
+            border-radius: var(--radius-sm);
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Checkbox and Radio Styles */
+        .checkbox-group,
+        .radio-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+            cursor: pointer;
+        }
+
+        .checkbox-input,
+        .radio-input {
+            margin-right: var(--spacing-sm);
+            cursor: pointer;
+        }
+
+        .checkbox-label,
+        .radio-label {
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        /* Select Styles */
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            background-color: var(--color-bg-primary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--color-border-focus);
+            box-shadow: 0 0 0 3px rgb(49 130 206 / 0.1);
+        }
+
+        /* Button Styles */
+        .button-group {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--color-primary-light);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border-default);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--color-bg-muted);
+        }
+
+        /* Summary Styles */
+        .summary-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .summary-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xs);
+            font-size: 0.875rem;
+        }
+
+        .summary-label {
+            color: var(--color-text-secondary);
+        }
+
+        .summary-value {
+            color: var(--color-text-primary);
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: var(--spacing-sm);
+        }
+
+        /* Animations */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-0.5rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .onboarding-container {
+                max-width: 28rem; /* 448px */
+            }
+            
+            .onboarding-content {
+                padding: var(--spacing-xl);
+            }
+            
+            .onboarding-header {
+                padding: var(--spacing-2xl) var(--spacing-xl) var(--spacing-lg);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .onboarding-container {
+                max-width: 32rem; /* 512px */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="onboarding-container">
+        <header class="onboarding-header">
+            <h1 class="onboarding-title">Create Your Account</h1>
+            <p class="onboarding-subtitle">Join thousands of users building amazing products</p>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-steps" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Onboarding progress">
+                <div class="progress-step active" aria-label="Step 1: Account Information">1</div>
+                <div class="progress-step pending" aria-label="Step 2: Preferences">2</div>
+                <div class="progress-step pending" aria-label="Step 3: Confirmation">3</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 33.33%;"></div>
+            </div>
+        </div>
+
+        <main class="onboarding-content">
+            <form id="onboardingForm" novalidate>
+                <!-- Step 1: Account Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            class="form-input" 
+                            required 
+                            autocomplete="name"
+                            aria-describedby="fullNameError"
+                        >
+                        <div id="fullNameError" class="form-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            required 
+                            autocomplete="email"
+                            aria-describedby="emailError"
+                        >
+                        <div id="emailError" class="form-error" role="alert"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            required 
+                            autocomplete="new-password"
+                            aria-describedby="passwordError passwordStrength"
+                        >
+                        <div id="passwordError" class="form-error" role="alert"></div>
+                        <div id="passwordStrength" class="password-strength" aria-live="polite">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <div class="strength-text"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input" 
+                            required 
+                            autocomplete="new-password"
+                            aria-describedby="confirmPasswordError"
+                        >
+                        <div id="confirmPasswordError" class="form-error" role="alert"></div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Preferences -->
+                <div class="form-step" data-step="2">
+                    <div class="form-group">
+                        <fieldset>
+                            <legend class="form-label">Notification Preferences</legend>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="notifications[]" value="email" class="checkbox-input" checked>
+                                    <span class="checkbox-label">Email notifications</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="notifications[]" value="push" class="checkbox-input" checked>
+                                    <span class="checkbox-label">Push notifications</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="notifications[]" value="sms" class="checkbox-input">
+                                    <span class="checkbox-label">SMS notifications</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="form-group">
+                        <fieldset>
+                            <legend class="form-label">Theme Preference</legend>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="theme" value="light" class="radio-input" checked>
+                                    <span class="radio-label">Light mode</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="theme" value="dark" class="radio-input">
+                                    <span class="radio-label">Dark mode</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="theme" value="auto" class="radio-input">
+                                    <span class="radio-label">Auto (system preference)</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="language" class="form-label">Language</label>
+                        <select id="language" name="language" class="form-select">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                            <option value="zh">中文</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="form-step" data-step="3">
+                    <div class="summary-section">
+                        <h3 class="summary-title">Account Information</h3>
+                        <div class="summary-item">
+                            <span class="summary-label">Name:</span>
+                            <span class="summary-value" id="summaryName">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Email:</span>
+                            <span class="summary-value" id="summaryEmail">—</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3 class="summary-title">Preferences</h3>
+                        <div class="summary-item">
+                            <span class="summary-label">Notifications:</span>
+                            <span class="summary-value" id="summaryNotifications">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Theme:</span>
+                            <span class="summary-value" id="summaryTheme">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Language:</span>
+                            <span class="summary-value" id="summaryLanguage">—</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="acceptTerms" name="acceptTerms" class="checkbox-input" required>
+                            <span class="checkbox-label">I accept the Terms of Service and Privacy Policy</span>
+                        </label>
+                        <div id="acceptTermsError" class="form-error" role="alert"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="backBtn" class="btn btn-secondary" disabled>Back</button>
+                    <button type="button" id="nextBtn" class="btn btn-primary">
+                        <span class="btn-text">Continue</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        class OnboardingFlow {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 3;
+                this.isSubmitting = false;
+                
+                this.form = document.getElementById('onboardingForm');
+                this.backBtn = document.getElementById('backBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updateUI();
+            }
+
+            bindEvents() {
+                // Button events
+                this.backBtn.addEventListener('click', () => this.previousStep());
+                this.nextBtn.addEventListener('click', () => this.handleNextStep());
+                
+                // Form validation events
+                this.bindValidationEvents();
+                
+                // Password strength
+                const passwordInput = document.getElementById('password');
+                passwordInput.addEventListener('input', (e) => this.updatePasswordStrength(e.target.value));
+            }
+
+            bindValidationEvents() {
+                const inputs = this.form.querySelectorAll('input[required], select[required]');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => this.validateField(input));
+                    input.addEventListener('input', () => this.clearFieldError(input));
+                });
+
+                // Real-time password confirmation
+                const confirmPassword = document.getElementById('confirmPassword');
+                const password = document.getElementById('password');
+                
+                confirmPassword.addEventListener('input', () => {
+                    if (confirmPassword.value) {
+                        this.validatePasswordMatch();
+                    }
+                });
+
+                password.addEventListener('input', () => {
+                    if (confirmPassword.value) {
+                        this.validatePasswordMatch();
+                    }
+                });
+            }
+
+            async handleNextStep() {
+                if (this.isSubmitting) return;
+
+                if (this.currentStep < this.totalSteps) {
+                    const isValid = await this.validateCurrentStep();
+                    if (isValid) {
+                        this.nextStep();
+                    }
+                } else {
+                    await this.submitForm();
+                }
+            }
+
+            async validateCurrentStep() {
+                const currentStepElement = document.querySelector(`.form-step[data-step="${this.currentStep}"]`);
+                const inputs = currentStepElement.querySelectorAll('input[required], select[required]');
+                let isValid = true;
+
+                for (const input of inputs) {
+                    const fieldValid = this.validateField(input);
+                    if (!fieldValid) {
+                        isValid = false;
+                    }
+                }
+
+                // Special validation for step 1 (passwords)
+                if (this.currentStep === 1) {
+                    const passwordValid = this.validatePassword();
+                    const passwordMatchValid = this.validatePasswordMatch();
+                    if (!passwordValid || !passwordMatchValid) {
+                        isValid = false;
+                    }
+                }
+
+                return isValid;
+            }
+
+            validateField(input) {
+                const errorElement = document.getElementById(input.name + 'Error') || 
+                                  document.getElementById(input.id + 'Error');
+                
+                let isValid = true;
+                let errorMessage = '';
+
+                // Clear previous error state
+                input.classList.remove('error');
+                if (errorElement) {
+                    errorElement.classList.remove('visible');
+                }
+
+                // Required field validation
+                if (input.hasAttribute('required') && !input.value.trim()) {
+                    isValid = false;
+                    errorMessage = 'This field is required';
+                }
+                
+                // Email validation
+                else if (input.type === 'email' && input.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(input.value)) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid email address';
+                    }
+                }
+                
+                // Checkbox validation (for terms)
+                else if (input.type === 'checkbox' && input.hasAttribute('required') && !input.checked) {
+                    isValid = false;
+                    errorMessage = 'You must accept the terms to continue';
+                }
+
+                if (!isValid) {
+                    this.showFieldError(input, errorMessage);
+                }
+
+                return isValid;
+            }
+
+            validatePassword() {
+                const password = document.getElementById('password');
+                const errorElement = document.getElementById('passwordError');
+                
+                let isValid = true;
+                let errorMessage = '';
+
+                if (password.value && password.value.length < 8) {
+                    isValid = false;
+                    errorMessage = 'Password must be at least 8 characters long';
+                }
+
+                if (!isValid) {
+                    this.showFieldError(password, errorMessage);
+                } else {
+                    this.clearFieldError(password);
+                }
+
+                return isValid;
+            }
+
+            validatePasswordMatch() {
+                const password = document.getElementById('password');
+                const confirmPassword = document.getElementById('confirmPassword');
+                
+                let isValid = true;
+
+                if (confirmPassword.value && password.value !== confirmPassword.value) {
+                    isValid = false;
+                    this.showFieldError(confirmPassword, 'Passwords do not match');
+                } else {
+                    this.clearFieldError(confirmPassword);
+                }
+
+                return isValid;
+            }
+
+            showFieldError(input, message) {
+                input.classList.add('error');
+                const errorElement = document.getElementById(input.name + 'Error') || 
+                                  document.getElementById(input.id + 'Error');
+                
+                if (errorElement) {
+                    errorElement.textContent = message;
+                    errorElement.classList.add('visible');
+                }
+            }
+
+            clearFieldError(input) {
+                input.classList.remove('error');
+                const errorElement = document.getElementById(input.name + 'Error') || 
+                                  document.getElementById(input.id + 'Error');
+                
+                if (errorElement) {
+                    errorElement.classList.remove('visible');
+                }
+            }
+
+            updatePasswordStrength(password) {
+                const strengthContainer = document.getElementById('passwordStrength');
+                const strengthFill = strengthContainer.querySelector('.strength-fill');
+                const strengthText = strengthContainer.querySelector('.strength-text');
+                
+                if (!password) {
+                    strengthContainer.classList.remove('visible');
+                    return;
+                }
+
+                strengthContainer.classList.add('visible');
+
+                let score = 0;
+                let feedback = '';
+                
+                // Length check
+                if (password.length >= 8) score += 1;
+                if (password.length >= 12) score += 1;
+                
+                // Character variety
+                if (/[a-z]/.test(password)) score += 1;
+                if (/[A-Z]/.test(password)) score += 1;
+                if (/[0-9]/.test(password)) score += 1;
+                if (/[^A-Za-z0-9]/.test(password)) score += 1;
+
+                // Determine strength
+                if (score <= 2) {
+                    strengthFill.style.width = '25%';
+                    strengthFill.style.backgroundColor = 'var(--color-error)';
+                    feedback = 'Weak';
+                    strengthText.style.color = 'var(--color-error)';
+                } else if (score <= 4) {
+                    strengthFill.style.width = '50%';
+                    strengthFill.style.backgroundColor = 'var(--color-warning)';
+                    feedback = 'Fair';
+                    strengthText.style.color = 'var(--color-warning)';
+                } else if (score <= 5) {
+                    strengthFill.style.width = '75%';
+                    strengthFill.style.backgroundColor = 'var(--color-success)';
+                    feedback = 'Good';
+                    strengthText.style.color = 'var(--color-success)';
+                } else {
+                    strengthFill.style.width = '100%';
+                    strengthFill.style.backgroundColor = 'var(--color-success)';
+                    feedback = 'Strong';
+                    strengthText.style.color = 'var(--color-success)';
+                }
+
+                strengthText.textContent = `Password strength: ${feedback}`;
+            }
+
+            nextStep() {
+                if (this.currentStep < this.totalSteps) {
+                    this.currentStep++;
+                    this.updateUI();
+                    this.updateSummary();
+                }
+            }
+
+            previousStep() {
+                if (this.currentStep > 1) {
+                    this.currentStep--;
+                    this.updateUI();
+                }
+            }
+
+            updateUI() {
+                // Update progress
+                this.updateProgress();
+                
+                // Update steps
+                this.updateSteps();
+                
+                // Update buttons
+                this.updateButtons();
+                
+                // Update form accessibility
+                this.updateAccessibility();
+            }
+
+            updateProgress() {
+                const progressSteps = document.querySelectorAll('.progress-step');
+                const progressFill = document.querySelector('.progress-fill');
+                const progressContainer = document.querySelector('.progress-container [role="progressbar"]');
+                
+                progressSteps.forEach((step, index) => {
+                    const stepNumber = index + 1;
+                    step.classList.remove('active', 'completed', 'pending');
+                    
+                    if (stepNumber < this.currentStep) {
+                        step.classList.add('completed');
+                        step.innerHTML = '✓';
+                    } else if (stepNumber === this.currentStep) {
+                        step.classList.add('active');
+                        step.textContent = stepNumber;
+                    } else {
+                        step.classList.add('pending');
+                        step.textContent = stepNumber;
+                    }
+                });
+
+                const progressPercentage = (this.currentStep / this.totalSteps) * 100;
+                progressFill.style.width = `${progressPercentage}%`;
+                
+                progressContainer.setAttribute('aria-valuenow', this.currentStep);
+            }
+
+            updateSteps() {
+                const steps = document.querySelectorAll('.form-step');
+                
+                steps.forEach((step, index) => {
+                    const stepNumber = index + 1;
+                    step.classList.remove('active');
+                    
+                    if (stepNumber === this.currentStep) {
+                        step.classList.add('active');
+                        // Focus the first input in the current step
+                        setTimeout(() => {
+                            const firstInput = step.querySelector('input, select, button');
+                            if (firstInput) {
+                                firstInput.focus();
+                            }
+                        }, 250);
+                    }
+                });
+            }
+
+            updateButtons() {
+                // Back button
+                this.backBtn.disabled = this.currentStep === 1;
+                
+                // Next button
+                if (this.currentStep === this.totalSteps) {
+                    this.nextBtn.querySelector('.btn-text').textContent = 'Create Account';
+                } else {
+                    this.nextBtn.querySelector('.btn-text').textContent = 'Continue';
+                }
+            }
+
+            updateAccessibility() {
+                // Update page title for screen readers
+                const stepTitles = ['Account Information', 'Preferences', 'Confirmation'];
+                document.title = `Create Your Account - Step ${this.currentStep}: ${stepTitles[this.currentStep - 1]}`;
+            }
+
+            updateSummary() {
+                if (this.currentStep === 3) {
+                    // Account information
+                    document.getElementById('summaryName').textContent = 
+                        document.getElementById('fullName').value || '—';
+                    document.getElementById('summaryEmail').textContent = 
+                        document.getElementById('email').value || '—';
+                    
+                    // Notifications
+                    const notifications = Array.from(document.querySelectorAll('input[name="notifications[]"]:checked'))
+                        .map(input => input.value);
+                    document.getElementById('summaryNotifications').textContent = 
+                        notifications.length > 0 ? notifications.join(', ') : 'None';
+                    
+                    // Theme
+                    const theme = document.querySelector('input[name="theme"]:checked');
+                    document.getElementById('summaryTheme').textContent = 
+                        theme ? theme.nextElementSibling.textContent : '—';
+                    
+                    // Language
+                    const language = document.getElementById('language');
+                    document.getElementById('summaryLanguage').textContent = 
+                        language.options[language.selectedIndex].textContent;
+                }
+            }
+
+            async submitForm() {
+                this.isSubmitting = true;
+                
+                // Show loading state
+                const btnText = this.nextBtn.querySelector('.btn-text');
+                const originalText = btnText.textContent;
+                btnText.innerHTML = '<div class="loading-spinner"></div>Creating Account...';
+                this.nextBtn.disabled = true;
+                
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Success - show success state
+                    btnText.textContent = 'Account Created!';
+                    btnText.style.color = 'var(--color-success)';
+                    
+                    // In a real app, redirect to dashboard
+                    setTimeout(() => {
+                        alert('Account created successfully! You would now be redirected to your dashboard.');
+                    }, 1000);
+                    
+                } catch (error) {
+                    // Error handling
+                    btnText.textContent = 'Try Again';
+                    this.nextBtn.disabled = false;
+                    this.isSubmitting = false;
+                    
+                    // Show error message
+                    alert('There was an error creating your account. Please try again.');
+                }
+            }
+        }
+
+        // Initialize the onboarding flow when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new OnboardingFlow();
+        });
+
+        // Handle form submission to prevent default
+        document.getElementById('onboardingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-white: #ffffff;
+            --color-gray-50: #f8fafc;
+            --color-gray-100: #f1f5f9;
+            --color-gray-200: #e2e8f0;
+            --color-gray-300: #cbd5e1;
+            --color-gray-400: #94a3b8;
+            --color-gray-500: #64748b;
+            --color-gray-600: #475569;
+            --color-gray-700: #334155;
+            --color-gray-800: #1e293b;
+            --color-gray-900: #0f172a;
+            --color-blue-50: #eff6ff;
+            --color-blue-600: #2563eb;
+            --color-blue-700: #1d4ed8;
+            --color-red-50: #fef2f2;
+            --color-red-600: #dc2626;
+            --color-red-700: #b91c1c;
+            --color-green-50: #f0fdf4;
+            --color-green-600: #16a34a;
+
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-3: 0.75rem;
+            --spacing-4: 1rem;
+            --spacing-5: 1.25rem;
+            --spacing-6: 1.5rem;
+            --spacing-8: 2rem;
+            --spacing-12: 3rem;
+            --spacing-16: 4rem;
+            --spacing-20: 5rem;
+
+            --radius-sm: 0.25rem;
+            --radius: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-gray-50);
+            color: var(--color-gray-900);
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--color-white);
+            border-right: 1px solid var(--color-gray-200);
+            padding: var(--spacing-6) 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 0 var(--spacing-6) var(--spacing-6);
+            border-bottom: 1px solid var(--color-gray-100);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .sidebar-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-gray-900);
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.875rem;
+            color: var(--color-gray-500);
+            margin-top: var(--spacing-1);
+        }
+
+        .nav-section {
+            margin-bottom: var(--spacing-8);
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0 var(--spacing-6) var(--spacing-2);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: var(--spacing-1);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-2) var(--spacing-6);
+            color: var(--color-gray-600);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s ease-in-out;
+            border-right: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: var(--color-gray-50);
+            color: var(--color-gray-900);
+        }
+
+        .nav-link.active {
+            background-color: var(--color-blue-50);
+            color: var(--color-blue-700);
+            border-right-color: var(--color-blue-600);
+        }
+
+        .nav-icon {
+            margin-right: var(--spacing-3);
+            width: 1rem;
+            height: 1rem;
+            opacity: 0.75;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: var(--spacing-8);
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .content-header {
+            margin-bottom: var(--spacing-8);
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: var(--color-gray-900);
+        }
+
+        .page-description {
+            color: var(--color-gray-500);
+            margin-top: var(--spacing-2);
+        }
+
+        .section {
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-6);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: var(--spacing-6);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-gray-900);
+        }
+
+        .section-description {
+            color: var(--color-gray-500);
+            margin-top: var(--spacing-1);
+            font-size: 0.875rem;
+        }
+
+        .section-content {
+            padding: var(--spacing-6);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-6);
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-gray-700);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .form-description {
+            font-size: 0.75rem;
+            color: var(--color-gray-500);
+            margin-top: var(--spacing-1);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-3);
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            transition: border-color 0.15s ease-in-out;
+            background-color: var(--color-white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-blue-600);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: var(--spacing-3);
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            background-color: var(--color-white);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right var(--spacing-3) center;
+            background-repeat: no-repeat;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+            appearance: none;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--color-blue-600);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3);
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-3);
+        }
+
+        .radio-input {
+            margin-top: 2px;
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .radio-label {
+            flex: 1;
+            font-size: 0.875rem;
+        }
+
+        .radio-label-title {
+            font-weight: 500;
+            color: var(--color-gray-900);
+        }
+
+        .radio-label-description {
+            color: var(--color-gray-500);
+            font-size: 0.75rem;
+            margin-top: var(--spacing-1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            gap: var(--spacing-3);
+        }
+
+        .toggle-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: relative;
+            width: 2.75rem;
+            height: 1.5rem;
+            background-color: var(--color-gray-200);
+            border-radius: 0.75rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: var(--color-white);
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toggle-input:checked + .toggle-slider {
+            background-color: var(--color-blue-600);
+        }
+
+        .toggle-input:checked + .toggle-slider::before {
+            transform: translateX(1.25rem);
+        }
+
+        .toggle-input:focus + .toggle-slider {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .toggle-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-gray-700);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-4);
+        }
+
+        .buttons {
+            display: flex;
+            gap: var(--spacing-3);
+            padding: var(--spacing-6);
+            border-top: 1px solid var(--color-gray-100);
+            background-color: var(--color-gray-50);
+        }
+
+        .button {
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            border: 1px solid transparent;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-2);
+        }
+
+        .button-primary {
+            background-color: var(--color-blue-600);
+            color: var(--color-white);
+        }
+
+        .button-primary:hover:not(:disabled) {
+            background-color: var(--color-blue-700);
+        }
+
+        .button-secondary {
+            background-color: var(--color-white);
+            color: var(--color-gray-700);
+            border-color: var(--color-gray-300);
+        }
+
+        .button-secondary:hover:not(:disabled) {
+            background-color: var(--color-gray-50);
+        }
+
+        .button-danger {
+            background-color: var(--color-red-600);
+            color: var(--color-white);
+        }
+
+        .button-danger:hover:not(:disabled) {
+            background-color: var(--color-red-700);
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .danger-zone {
+            border: 1px solid var(--color-red-200);
+        }
+
+        .danger-zone .section-header {
+            background-color: var(--color-red-50);
+            border-bottom-color: var(--color-red-200);
+        }
+
+        .danger-zone .section-title {
+            color: var(--color-red-700);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: var(--spacing-4);
+            right: var(--spacing-4);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+            max-width: 24rem;
+        }
+
+        .toast {
+            background-color: var(--color-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-4);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-3);
+            border-left: 4px solid transparent;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left-color: var(--color-green-600);
+        }
+
+        .toast.error {
+            border-left-color: var(--color-red-600);
+        }
+
+        .toast.info {
+            border-left-color: var(--color-blue-600);
+        }
+
+        .toast-icon {
+            flex-shrink: 0;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 1px;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-gray-900);
+        }
+
+        .toast-message {
+            font-size: 0.75rem;
+            color: var(--color-gray-500);
+            margin-top: var(--spacing-1);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: var(--color-gray-400);
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            color: var(--color-gray-600);
+        }
+
+        .mobile-menu-button {
+            display: none;
+            position: fixed;
+            top: var(--spacing-4);
+            left: var(--spacing-4);
+            z-index: 1001;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius);
+            padding: var(--spacing-2);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .mobile-overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 1000;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                width: 280px;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                padding: var(--spacing-16) var(--spacing-4) var(--spacing-8);
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .toast-container {
+                left: var(--spacing-4);
+                right: var(--spacing-4);
+                max-width: none;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="mobile-menu-button" aria-label="Open menu" onclick="toggleSidebar()">
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <div class="mobile-overlay" onclick="toggleSidebar()"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">Settings</h1>
+                <p class="sidebar-subtitle">Manage your account and preferences</p>
+            </div>
+
+            <nav aria-label="Settings navigation">
+                <div class="nav-section">
+                    <h2 class="nav-section-title">Account</h2>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#profile" class="nav-link active" onclick="showSection('profile', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Profile
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#security" class="nav-link" onclick="showSection('security', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                Security
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#billing" class="nav-link" onclick="showSection('billing', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                </svg>
+                                Billing
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2 class="nav-section-title">Preferences</h2>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#notifications" class="nav-link" onclick="showSection('notifications', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zm-8-12V3.5a.5.5 0 01.5-.5h4a.5.5 0 01.5.5V5h2a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2z"></path>
+                                </svg>
+                                Notifications
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#privacy" class="nav-link" onclick="showSection('privacy', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                Privacy
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#appearance" class="nav-link" onclick="showSection('appearance', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                                </svg>
+                                Appearance
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2 class="nav-section-title">Advanced</h2>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#danger" class="nav-link" onclick="showSection('danger', this)">
+                                <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.982 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                </svg>
+                                Danger Zone
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title" id="section-title">Profile Settings</h1>
+                <p class="page-description" id="section-description">Manage your personal information and account details.</p>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="section-content-wrapper">
+                <form class="section" onsubmit="handleSubmit(event, 'profile')">
+                    <div class="section-header">
+                        <h2 class="section-title">Personal Information</h2>
+                        <p class="section-description">Update your personal details and contact information.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" value="Sarah" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" value="Chen" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" value="sarah.chen@example.com" required>
+                            <p class="form-description">We'll send account-related notifications to this email.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" value="+1 (555) 123-4567">
+                            <p class="form-description">Optional. Used for account recovery and two-factor authentication.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone" class="form-label">Timezone</label>
+                            <select id="timezone" name="timezone" class="form-select">
+                                <option value="America/New_York">Eastern Time (EST/EDT)</option>
+                                <option value="America/Chicago">Central Time (CST/CDT)</option>
+                                <option value="America/Denver">Mountain Time (MST/MDT)</option>
+                                <option value="America/Los_Angeles" selected>Pacific Time (PST/PDT)</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" class="button button-primary">Save Changes</button>
+                        <button type="button" class="button button-secondary" onclick="resetForm('profile')">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Profile Picture</h2>
+                        <p class="section-description">Upload a photo to personalize your account.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="avatar" class="form-label">Choose Image</label>
+                            <input type="file" id="avatar" name="avatar" class="form-input" accept="image/*">
+                            <p class="form-description">JPG, PNG, or GIF. Maximum file size is 5MB.</p>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="button button-primary" onclick="showToast('info', 'Image Upload', 'Feature coming soon!')">Upload Photo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Section -->
+            <div id="security-section" class="section-content-wrapper hidden">
+                <form class="section" onsubmit="handleSubmit(event, 'security')">
+                    <div class="section-header">
+                        <h2 class="section-title">Password & Security</h2>
+                        <p class="section-description">Keep your account secure with a strong password and two-factor authentication.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="currentPassword" class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" name="currentPassword" class="form-input">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newPassword" class="form-label">New Password</label>
+                                <input type="password" id="newPassword" name="newPassword" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="twoFactor" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Enable Two-Factor Authentication</span>
+                            </label>
+                            <p class="form-description">Add an extra layer of security to your account with SMS or authenticator app verification.</p>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" class="button button-primary">Update Security</button>
+                        <button type="button" class="button button-secondary" onclick="resetForm('security')">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Active Sessions</h2>
+                        <p class="section-description">Manage devices that are currently logged into your account.</p>
+                    </div>
+                    <div class="section-content">
+                        <div style="display: flex; flex-direction: column; gap: var(--spacing-4);">
+                            <div style="padding: var(--spacing-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <p style="font-weight: 500; margin-bottom: var(--spacing-1);">MacBook Pro • Chrome</p>
+                                    <p style="font-size: 0.75rem; color: var(--color-gray-500);">San Francisco, CA • Active now</p>
+                                </div>
+                                <span style="background-color: var(--color-green-50); color: var(--color-green-600); padding: var(--spacing-1) var(--spacing-2); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500;">Current</span>
+                            </div>
+                            <div style="padding: var(--spacing-4); border: 1px solid var(--color-gray-200); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <p style="font-weight: 500; margin-bottom: var(--spacing-1);">iPhone 14 • Safari</p>
+                                    <p style="font-size: 0.75rem; color: var(--color-gray-500);">San Francisco, CA • 2 hours ago</p>
+                                </div>
+                                <button type="button" class="button button-secondary" style="padding: var(--spacing-1) var(--spacing-2); font-size: 0.75rem;">Revoke</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="button button-secondary">Revoke All Sessions</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing-section" class="section-content-wrapper hidden">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Billing Information</h2>
+                        <p class="section-description">Manage your subscription and payment methods.</p>
+                    </div>
+                    <div class="section-content">
+                        <div style="background-color: var(--color-blue-50); border: 1px solid var(--color-blue-200); border-radius: var(--radius); padding: var(--spacing-4); margin-bottom: var(--spacing-6);">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--spacing-2);">
+                                <div>
+                                    <h3 style="font-weight: 600; color: var(--color-blue-900);">Pro Plan</h3>
+                                    <p style="color: var(--color-blue-700); font-size: 0.875rem;">$29/month</p>
+                                </div>
+                                <span style="background-color: var(--color-green-50); color: var(--color-green-600); padding: var(--spacing-1) var(--spacing-2); border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 500;">Active</span>
+                            </div>
+                            <p style="color: var(--color-blue-700); font-size: 0.75rem;">Next billing: April 15, 2026</p>
+                        </div>
+
+                        <form onsubmit="handleSubmit(event, 'billing')">
+                            <div class="form-group">
+                                <label for="cardNumber" class="form-label">Card Number</label>
+                                <input type="text" id="cardNumber" name="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" value="•••• •••• •••• 3456">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry" class="form-label">Expiry Date</label>
+                                    <input type="text" id="expiry" name="expiry" class="form-input" placeholder="MM/YY" value="12/28">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" id="cvv" name="cvv" class="form-input" placeholder="123" value="•••">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="billingName" class="form-label">Name on Card</label>
+                                <input type="text" id="billingName" name="billingName" class="form-input" value="Sarah Chen">
+                            </div>
+                            <div class="buttons">
+                                <button type="submit" class="button button-primary">Update Payment Method</button>
+                                <button type="button" class="button button-secondary">Cancel Subscription</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div id="notifications-section" class="section-content-wrapper hidden">
+                <form class="section" onsubmit="handleSubmit(event, 'notifications')">
+                    <div class="section-header">
+                        <h2 class="section-title">Email Notifications</h2>
+                        <p class="section-description">Choose what notifications you'd like to receive via email.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="productUpdates" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Product Updates</span>
+                            </label>
+                            <p class="form-description">Get notified about new features and product announcements.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="securityAlerts" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Security Alerts</span>
+                            </label>
+                            <p class="form-description">Important notifications about your account security.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="marketing">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Marketing Communications</span>
+                            </label>
+                            <p class="form-description">Promotional emails about our products and services.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailFrequency" class="form-label">Email Frequency</label>
+                            <select id="emailFrequency" name="emailFrequency" class="form-select">
+                                <option value="instant">Instant</option>
+                                <option value="daily" selected>Daily Digest</option>
+                                <option value="weekly">Weekly Summary</option>
+                                <option value="never">Never</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" class="button button-primary">Save Preferences</button>
+                        <button type="button" class="button button-secondary" onclick="resetForm('notifications')">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Push Notifications</h2>
+                        <p class="section-description">Control what push notifications you receive on your devices.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="pushAll" name="pushNotifications" value="all" class="radio-input" checked>
+                                <label for="pushAll" class="radio-label">
+                                    <div class="radio-label-title">All Notifications</div>
+                                    <div class="radio-label-description">Receive all push notifications on your devices.</div>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pushImportant" name="pushNotifications" value="important" class="radio-input">
+                                <label for="pushImportant" class="radio-label">
+                                    <div class="radio-label-title">Important Only</div>
+                                    <div class="radio-label-description">Only security alerts and critical updates.</div>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="pushNone" name="pushNotifications" value="none" class="radio-input">
+                                <label for="pushNone" class="radio-label">
+                                    <div class="radio-label-title">No Push Notifications</div>
+                                    <div class="radio-label-description">Turn off all push notifications.</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="button button-primary" onclick="showToast('success', 'Saved', 'Push notification preferences updated.')">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Section -->
+            <div id="privacy-section" class="section-content-wrapper hidden">
+                <form class="section" onsubmit="handleSubmit(event, 'privacy')">
+                    <div class="section-header">
+                        <h2 class="section-title">Data & Privacy</h2>
+                        <p class="section-description">Control how your data is used and shared.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="dataRetention" class="form-label">Data Retention</label>
+                            <select id="dataRetention" name="dataRetention" class="form-select">
+                                <option value="30">30 days</option>
+                                <option value="90" selected>90 days</option>
+                                <option value="180">6 months</option>
+                                <option value="365">1 year</option>
+                                <option value="-1">Keep forever</option>
+                            </select>
+                            <p class="form-description">How long to keep your activity data.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="analytics" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Usage Analytics</span>
+                            </label>
+                            <p class="form-description">Help us improve the product by sharing anonymous usage data.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="profileVisible">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Public Profile</span>
+                            </label>
+                            <p class="form-description">Make your profile visible to other users.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="searchable" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Searchable</span>
+                            </label>
+                            <p class="form-description">Allow others to find you by email or username.</p>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" class="button button-primary">Save Privacy Settings</button>
+                        <button type="button" class="button button-secondary" onclick="resetForm('privacy')">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Data Export</h2>
+                        <p class="section-description">Download a copy of your data.</p>
+                    </div>
+                    <div class="section-content">
+                        <p style="margin-bottom: var(--spacing-4); color: var(--color-gray-600);">
+                            You can request a download of your personal data. This includes your profile information, 
+                            settings, and activity history. The export will be sent to your email address.
+                        </p>
+                    </div>
+                    <div class="buttons">
+                        <button type="button" class="button button-primary" onclick="showToast('info', 'Export Requested', 'We\'ll email you when your data export is ready.')">Request Data Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appearance Section -->
+            <div id="appearance-section" class="section-content-wrapper hidden">
+                <form class="section" onsubmit="handleSubmit(event, 'appearance')">
+                    <div class="section-header">
+                        <h2 class="section-title">Theme & Display</h2>
+                        <p class="section-description">Customize how the interface looks and feels.</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label class="form-label">Theme Preference</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="themeLight" name="theme" value="light" class="radio-input" checked>
+                                    <label for="themeLight" class="radio-label">
+                                        <div class="radio-label-title">Light</div>
+                                        <div class="radio-label-description">Clean and bright interface.</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="themeDark" name="theme" value="dark" class="radio-input">
+                                    <label for="themeDark" class="radio-label">
+                                        <div class="radio-label-title">Dark</div>
+                                        <div class="radio-label-description">Easy on the eyes in low light.</div>
+                                    </label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="themeAuto" name="theme" value="auto" class="radio-input">
+                                    <label for="themeAuto" class="radio-label">
+                                        <div class="radio-label-title">System</div>
+                                        <div class="radio-label-description">Match your device's theme.</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fontSize" class="form-label">Font Size</label>
+                            <select id="fontSize" name="fontSize" class="form-select">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                                <option value="extra-large">Extra Large</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="animations" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Enable Animations</span>
+                            </label>
+                            <p class="form-description">Show smooth transitions and animations throughout the interface.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" class="toggle-input" name="compactMode">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">Compact Mode</span>
+                            </label>
+                            <p class="form-description">Reduce spacing and show more content on screen.</p>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <button type="submit" class="button button-primary">Save Appearance</button>
+                        <button type="button" class="button button-secondary" onclick="resetForm('appearance')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Danger Zone Section -->
+            <div id="danger-section" class="section-content-wrapper hidden">
+                <div class="section danger-zone">
+                    <div class="section-header">
+                        <h2 class="section-title">Delete Account</h2>
+                        <p class="section-description">Permanently delete your account and all associated data.</p>
+                    </div>
+                    <div class="section-content">
+                        <div style="background-color: var(--color-red-50); border: 1px solid var(--color-red-200); border-radius: var(--radius); padding: var(--spacing-4); margin-bottom: var(--spacing-6);">
+                            <h3 style="color: var(--color-red-800); font-weight: 600; margin-bottom: var(--spacing-2);">⚠️ Warning</h3>
+                            <p style="color: var(--color-red-700); font-size: 0.875rem; margin-bottom: var(--spacing-3);">
+                                This action cannot be undone. This will permanently delete your account and all associated data.
+                            </p>
+                            <ul style="color: var(--color-red-700); font-size: 0.875rem; list-style: disc; padding-left: var(--spacing-5);">
+                                <li>All your personal data will be permanently deleted</li>
+                                <li>Your subscription will be canceled immediately</li>
+                                <li>You will lose access to all your content</li>
+                                <li>This action cannot be reversed</li>
+                            </ul>
+                        </div>
+                        
+                        <form onsubmit="handleDangerousAction(event)">
+                            <div class="form-group">
+                                <label for="confirmDeletion" class="form-label">Type "DELETE" to confirm</label>
+                                <input type="text" id="confirmDeletion" name="confirmDeletion" class="form-input" placeholder="DELETE">
+                                <p class="form-description">This confirmation is required to proceed with account deletion.</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="deleteReason" class="form-label">Reason for leaving (optional)</label>
+                                <select id="deleteReason" name="deleteReason" class="form-select">
+                                    <option value="">Select a reason...</option>
+                                    <option value="not-using">Not using the service</option>
+                                    <option value="too-expensive">Too expensive</option>
+                                    <option value="found-alternative">Found a better alternative</option>
+                                    <option value="privacy-concerns">Privacy concerns</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="buttons">
+                                <button type="submit" class="button button-danger" id="deleteButton" disabled>Delete Account</button>
+                                <button type="button" class="button button-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-label="Notifications"></div>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId, linkElement) {
+            // Hide all sections
+            document.querySelectorAll('.section-content-wrapper').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show selected section
+            const targetSection = document.getElementById(sectionId + '-section');
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            linkElement.classList.add('active');
+
+            // Update page title and description
+            const titles = {
+                profile: { title: 'Profile Settings', description: 'Manage your personal information and account details.' },
+                security: { title: 'Security Settings', description: 'Keep your account secure with strong authentication.' },
+                billing: { title: 'Billing & Subscription', description: 'Manage your subscription and payment methods.' },
+                notifications: { title: 'Notification Preferences', description: 'Control what notifications you receive.' },
+                privacy: { title: 'Privacy & Data', description: 'Control how your data is used and shared.' },
+                appearance: { title: 'Appearance Settings', description: 'Customize how the interface looks and feels.' },
+                danger: { title: 'Danger Zone', description: 'Irreversible and destructive actions.' }
+            };
+
+            const sectionInfo = titles[sectionId];
+            if (sectionInfo) {
+                document.getElementById('section-title').textContent = sectionInfo.title;
+                document.getElementById('section-description').textContent = sectionInfo.description;
+            }
+
+            // Close mobile sidebar
+            if (window.innerWidth <= 768) {
+                toggleSidebar();
+            }
+
+            // Focus management for accessibility
+            document.getElementById('section-title').focus();
+        }
+
+        // Mobile sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.mobile-overlay');
+            
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        // Toast notification system
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '<svg class="toast-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" style="color: var(--color-green-600);"/></svg>',
+                error: '<svg class="toast-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z" style="color: var(--color-red-600);"/></svg>',
+                info: '<svg class="toast-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" style="color: var(--color-blue-600);"/></svg>'
+            };
+
+            toast.innerHTML = `
+                ${icons[type]}
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="removeToast(this)" aria-label="Close notification">
+                    <svg fill="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M18.3 5.71a.996.996 0 00-1.41 0L12 10.59 7.11 5.7A.996.996 0 105.7 7.11L10.59 12 5.7 16.89a.996.996 0 101.41 1.41L12 13.41l4.89 4.89a.996.996 0 001.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4z"/>
+                    </svg>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            // Show toast with animation
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+
+            // Auto-remove after 5 seconds
+            const autoRemove = setTimeout(() => {
+                removeToast(toast);
+            }, 5000);
+
+            // Pause auto-remove on hover
+            toast.addEventListener('mouseenter', () => clearTimeout(autoRemove));
+            toast.addEventListener('mouseleave', () => {
+                setTimeout(() => removeToast(toast), 2000);
+            });
+        }
+
+        function removeToast(element) {
+            const toast = element.tagName === 'BUTTON' ? element.closest('.toast') : element;
+            toast.classList.remove('show');
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 300);
+        }
+
+        // Form handling
+        function handleSubmit(event, formType) {
+            event.preventDefault();
+            
+            // Simulate form submission
+            setTimeout(() => {
+                const messages = {
+                    profile: 'Profile updated successfully!',
+                    security: 'Security settings updated!',
+                    billing: 'Payment method updated!',
+                    notifications: 'Notification preferences saved!',
+                    privacy: 'Privacy settings updated!',
+                    appearance: 'Appearance settings saved!'
+                };
+
+                showToast('success', 'Settings Saved', messages[formType] || 'Settings updated successfully!');
+            }, 500);
+        }
+
+        function resetForm(formType) {
+            const section = document.getElementById(formType + '-section');
+            if (section) {
+                const form = section.querySelector('form');
+                if (form) {
+                    form.reset();
+                    showToast('info', 'Changes Discarded', 'Form has been reset to previous values.');
+                }
+            }
+        }
+
+        // Dangerous action handling
+        function handleDangerousAction(event) {
+            event.preventDefault();
+            
+            const confirmationInput = document.getElementById('confirmDeletion');
+            if (confirmationInput.value !== 'DELETE') {
+                showToast('error', 'Confirmation Required', 'Please type "DELETE" to confirm account deletion.');
+                confirmationInput.focus();
+                return;
+            }
+
+            // Simulate dangerous action
+            showToast('error', 'Account Deletion Prevented', 'This is a demo - your account is safe!');
+        }
+
+        // Enable/disable delete button based on confirmation
+        document.getElementById('confirmDeletion').addEventListener('input', function() {
+            const deleteButton = document.getElementById('deleteButton');
+            deleteButton.disabled = this.value !== 'DELETE';
+        });
+
+        // Keyboard navigation improvements
+        document.addEventListener('keydown', function(e) {
+            // Close toasts with Escape key
+            if (e.key === 'Escape') {
+                const toasts = document.querySelectorAll('.toast.show');
+                toasts.forEach(toast => removeToast(toast));
+            }
+
+            // Close mobile sidebar with Escape key
+            if (e.key === 'Escape' && document.querySelector('.sidebar.open')) {
+                toggleSidebar();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus trap for mobile sidebar
+            const sidebar = document.getElementById('sidebar');
+            const focusableElements = sidebar.querySelectorAll('a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+            const firstFocusableElement = focusableElements[0];
+            const lastFocusableElement = focusableElements[focusableElements.length - 1];
+
+            sidebar.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    if (e.shiftKey) {
+                        if (document.activeElement === firstFocusableElement) {
+                            lastFocusableElement.focus();
+                            e.preventDefault();
+                        }
+                    } else {
+                        if (document.activeElement === lastFocusableElement) {
+                            firstFocusableElement.focus();
+                            e.preventDefault();
+                        }
+                    }
+                }
+            });
+
+            // Welcome toast
+            setTimeout(() => {
+                showToast('info', 'Welcome', 'Use the sidebar to navigate between different settings sections.');
+            }, 1000);
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.querySelector('.mobile-overlay');
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

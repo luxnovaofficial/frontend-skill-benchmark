@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Onboarding Flow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .onboarding-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 33.33%;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+        }
+
+        .step-number.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step-number.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step-label.active {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .form-container {
+            position: relative;
+            min-height: 400px;
+        }
+
+        .step {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .step.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .step.prev {
+            transform: translateX(-100px);
+        }
+
+        .step h2 {
+            color: #1f2937;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .step p {
+            color: #6b7280;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group.error input {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 8px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background: #f3f4f6;
+            border-color: #e5e7eb;
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            margin-right: 12px;
+            width: auto;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary {
+            background: #f9fafb;
+            color: #6b7280;
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            position: relative;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .onboarding-container {
+                padding: 24px;
+                margin: 10px;
+            }
+
+            .step h2 {
+                font-size: 24px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .step-label {
+                font-size: 10px;
+            }
+
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+        }
+
+        .success-animation {
+            text-align: center;
+            animation: successPulse 0.6s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step-indicator">
+                    <div class="step-number active" id="step1Number">1</div>
+                    <div class="step-label active">Account</div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step-number" id="step2Number">2</div>
+                    <div class="step-label">Preferences</div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step-number" id="step3Number">3</div>
+                    <div class="step-label">Confirm</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <!-- Step 1: Account Info -->
+            <div class="step active" id="step1">
+                <h2>Create Account</h2>
+                <p>Let's start with your basic information to set up your account.</p>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                    <div class="error-message" id="firstNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                    <div class="error-message" id="lastNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+            </div>
+
+            <!-- Step 2: Preferences -->
+            <div class="step" id="step2">
+                <h2>Your Preferences</h2>
+                <p>Customize your experience by selecting your preferences.</p>
+                
+                <div class="form-group">
+                    <label>Notification Settings</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="emailNotifications" name="notifications" value="email">
+                            <label for="emailNotifications">Email notifications</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="pushNotifications" name="notifications" value="push">
+                            <label for="pushNotifications">Push notifications</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="smsNotifications" name="notifications" value="sms">
+                            <label for="smsNotifications">SMS notifications</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Theme Preference</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="lightTheme" name="theme" value="light" checked>
+                            <label for="lightTheme">Light theme</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="darkTheme" name="theme" value="dark">
+                            <label for="darkTheme">Dark theme</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="autoTheme" name="theme" value="auto">
+                            <label for="autoTheme">Auto (system preference)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="language">Language</label>
+                    <select id="language" name="language">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="step" id="step3">
+                <h2>Almost Done!</h2>
+                <p>Please review your information and confirm to complete your registration.</p>
+                
+                <div id="summaryContainer">
+                    <div class="summary-item">
+                        <span class="summary-label">Name:</span>
+                        <span class="summary-value" id="summaryName"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Email:</span>
+                        <span class="summary-value" id="summaryEmail"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Theme:</span>
+                        <span class="summary-value" id="summaryTheme"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Language:</span>
+                        <span class="summary-value" id="summaryLanguage"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Notifications:</span>
+                        <span class="summary-value" id="summaryNotifications"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 32px;">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+                        <label for="termsAccepted">I agree to the Terms of Service and Privacy Policy</label>
+                    </div>
+                    <div class="error-message" id="termsError"></div>
+                </div>
+            </div>
+
+            <!-- Success Step -->
+            <div class="step" id="successStep">
+                <div class="success-animation">
+                    <div class="checkmark">✓</div>
+                    <h2>Welcome Aboard!</h2>
+                    <p>Your account has been successfully created. You're all set to get started!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary hidden" id="prevBtn">Previous</button>
+            <button class="btn btn-primary" id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        class OnboardingFlow {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 3;
+                this.formData = {};
+                
+                this.initializeEventListeners();
+                this.updateProgressBar();
+            }
+            
+            initializeEventListeners() {
+                document.getElementById('nextBtn').addEventListener('click', () => this.handleNext());
+                document.getElementById('prevBtn').addEventListener('click', () => this.handlePrevious());
+                
+                // Real-time validation
+                const inputs = document.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    input.addEventListener('input', () => this.clearError(input));
+                    input.addEventListener('blur', () => this.validateField(input));
+                });
+            }
+            
+            handleNext() {
+                if (this.validateCurrentStep()) {
+                    if (this.currentStep === this.totalSteps) {
+                        this.submitForm();
+                    } else {
+                        this.saveStepData();
+                        this.nextStep();
+                    }
+                }
+            }
+            
+            handlePrevious() {
+                if (this.currentStep > 1) {
+                    this.previousStep();
+                }
+            }
+            
+            validateCurrentStep() {
+                let isValid = true;
+                const currentStepElement = document.getElementById(`step${this.currentStep}`);
+                const requiredFields = currentStepElement.querySelectorAll('input[required], select[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!this.validateField(field)) {
+                        isValid = false;
+                    }
+                });
+                
+                if (this.currentStep === 1) {
+                    isValid = this.validateStep1() && isValid;
+                } else if (this.currentStep === 3) {
+                    isValid = this.validateStep3() && isValid;
+                }
+                
+                return isValid;
+            }
+            
+            validateStep1() {
+                let isValid = true;
+                
+                // Email validation
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    this.showError(email, 'Please enter a valid email address');
+                    isValid = false;
+                }
+                
+                // Password validation
+                const password = document.getElementById('password');
+                if (password.value.length < 6) {
+                    this.showError(password, 'Password must be at least 6 characters long');
+                    isValid = false;
+                }
+                
+                // Confirm password validation
+                const confirmPassword = document.getElementById('confirmPassword');
+                if (password.value !== confirmPassword.value) {
+                    this.showError(confirmPassword, 'Passwords do not match');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            validateStep3() {
+                const termsAccepted = document.getElementById('termsAccepted');
+                if (!termsAccepted.checked) {
+                    this.showError(termsAccepted, 'Please accept the terms and conditions');
+                    return false;
+                }
+                return true;
+            }
+            
+            validateField(field) {
+                if (field.hasAttribute('required') && !field.value.trim()) {
+                    this.showError(field, 'This field is required');
+                    return false;
+                }
+                return true;
+            }
+            
+            showError(field, message) {
+                const formGroup = field.closest('.form-group');
+                const errorElement = formGroup.querySelector('.error-message');
+                
+                formGroup.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+            
+            clearError(field) {
+                const formGroup = field.closest('.form-group');
+                const errorElement = formGroup.querySelector('.error-message');
+                
+                formGroup.classList.remove('error');
+                errorElement.classList.remove('show');
+            }
+            
+            saveStepData() {
+                if (this.currentStep === 1) {
+                    this.formData.firstName = document.getElementById('firstName').value;
+                    this.formData.lastName = document.getElementById('lastName').value;
+                    this.formData.email = document.getElementById('email').value;
+                    this.formData.password = document.getElementById('password').value;
+                } else if (this.currentStep === 2) {
+                    this.formData.notifications = Array.from(document.querySelectorAll('input[name="notifications"]:checked')).map(cb => cb.value);
+                    this.formData.theme = document.querySelector('input[name="theme"]:checked').value;
+                    this.formData.language = document.getElementById('language').value;
+                    this.updateSummary();
+                }
+            }
+            
+            updateSummary() {
+                document.getElementById('summaryName').textContent = `${this.formData.firstName} ${this.formData.lastName}`;
+                document.getElementById('summaryEmail').textContent = this.formData.email;
+                document.getElementById('summaryTheme').textContent = this.capitalizeFirst(this.formData.theme);
+                
+                const languageSelect = document.getElementById('language');
+                const languageName = languageSelect.options[languageSelect.selectedIndex].text;
+                document.getElementById('summaryLanguage').textContent = languageName;
+                
+                const notifications = this.formData.notifications.length > 0 ? 
+                    this.formData.notifications.map(n => this.capitalizeFirst(n)).join(', ') : 
+                    'None selected';
+                document.getElementById('summaryNotifications').textContent = notifications;
+            }
+            
+            capitalizeFirst(str) {
+                return str.charAt(0).toUpperCase() + str.slice(1);
+            }
+            
+            nextStep() {
+                this.currentStep++;
+                this.updateStepDisplay();
+                this.updateProgressBar();
+                this.updateNavigation();
+            }
+            
+            previousStep() {
+                this.currentStep--;
+                this.updateStepDisplay();
+                this.updateProgressBar();
+                this.updateNavigation();
+            }
+            
+            updateStepDisplay() {
+                // Hide all steps
+                document.querySelectorAll('.step').forEach((step, index) => {
+                    step.classList.remove('active', 'prev');
+                    if (index + 1 < this.currentStep) {
+                        step.classList.add('prev');
+                    } else if (index + 1 === this.currentStep) {
+                        step.classList.add('active');
+                    }
+                });
+                
+                // Update step indicators
+                document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                    const stepNumber = indicator.querySelector('.step-number');
+                    const stepLabel = indicator.querySelector('.step-label');
+                    
+                    stepNumber.classList.remove('active', 'completed');
+                    stepLabel.classList.remove('active');
+                    
+                    if (index + 1 < this.currentStep) {
+                        stepNumber.classList.add('completed');
+                        stepNumber.textContent = '✓';
+                    } else if (index + 1 === this.currentStep) {
+                        stepNumber.classList.add('active');
+                        stepLabel.classList.add('active');
+                        stepNumber.textContent = index + 1;
+                    } else {
+                        stepNumber.textContent = index + 1;
+                    }
+                });
+            }
+            
+            updateProgressBar() {
+                const progress = ((this.currentStep - 1) / (this.totalSteps - 1)) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+            }
+            
+            updateNavigation() {
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                
+                if (this.currentStep === 1) {
+                    prevBtn.classList.add('hidden');
+                } else {
+                    prevBtn.classList.remove('hidden');
+                }
+                
+                if (this.currentStep === this.totalSteps) {
+                    nextBtn.textContent = 'Complete Registration';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+            }
+            
+            submitForm() {
+                this.saveStepData();
+                
+                // Simulate form submission
+                const nextBtn = document.getElementById('nextBtn');
+                nextBtn.disabled = true;
+                nextBtn.textContent = 'Creating Account...';
+                
+                setTimeout(() => {
+                    this.showSuccess();
+                }, 2000);
+            }
+            
+            showSuccess() {
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('active', 'prev');
+                });
+                
+                document.getElementById('successStep').classList.add('active');
+                document.querySelector('.navigation').style.display = 'none';
+                document.getElementById('progressFill').style.width = '100%';
+                
+                // Update all step indicators to completed
+                document.querySelectorAll('.step-number').forEach(stepNumber => {
+                    stepNumber.classList.remove('active');
+                    stepNumber.classList.add('completed');
+                    stepNumber.textContent = '✓';
+                });
+            }
+        }
+        
+        // Initialize the onboarding flow when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new OnboardingFlow();
+        });
+    </script>
+</body>
+</html>

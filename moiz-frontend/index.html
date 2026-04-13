@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans - Premium SaaS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1B2951;
+            --gold: #D4AF37;
+            --cream: #FAF9F6;
+            --burgundy: #8B1538;
+            --gray: #E8E6E3;
+            --text-dark: #2C3E50;
+            --text-light: #6B7280;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Decorative elements */
+        .art-deco-border {
+            position: relative;
+        }
+
+        .art-deco-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .art-deco-border::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* Header */
+        .header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--navy) 0%, #2D4A7B 100%);
+            color: var(--cream);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 21, 56, 0.1) 0%, transparent 50%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--cream);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Billing Toggle */
+        .billing-section {
+            padding: 60px 0;
+            background: var(--cream);
+        }
+
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px;
+            gap: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(27, 41, 81, 0.1);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 60px;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .toggle-label.active {
+            color: var(--navy);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 70px;
+            height: 35px;
+            background: var(--gray);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            border: 2px solid var(--gray);
+        }
+
+        .toggle-switch.active {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(35px);
+        }
+
+        .discount-badge {
+            background: var(--burgundy);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 25px;
+            padding: 45px 35px;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 10px 40px rgba(27, 41, 81, 0.1);
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gold), var(--burgundy), var(--navy));
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: 0 25px 60px rgba(27, 41, 81, 0.2);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--navy) 0%, #2D4A7B 100%);
+            color: var(--cream);
+            border-color: var(--gold);
+            transform: scale(1.08) translateY(-10px);
+        }
+
+        .pricing-card.featured::before {
+            height: 8px;
+            background: var(--gold);
+        }
+
+        .pricing-card.featured::after {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 25px;
+            right: -35px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 8px 45px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .plan-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        .pricing-card.featured .plan-name {
+            color: var(--gold);
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            margin-bottom: 35px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .pricing-card.featured .plan-description {
+            color: var(--gray);
+        }
+
+        .price {
+            margin-bottom: 35px;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 2px solid var(--gray);
+            border-bottom: 2px solid var(--gray);
+        }
+
+        .pricing-card.featured .price {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .price-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: block;
+        }
+
+        .pricing-card.featured .price-amount {
+            color: var(--gold);
+        }
+
+        .price-period {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .pricing-card.featured .price-period {
+            color: var(--gray);
+        }
+
+        .price-note {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 30px;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(27, 41, 81, 0.1);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-card.featured .features li {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .features li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 1.2rem;
+            top: 10px;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 18px 35px;
+            background: linear-gradient(135deg, var(--navy), #2D4A7B);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, var(--gold), #B8941F);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .pricing-card.featured .cta-button {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .pricing-card.featured .cta-button:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(139, 21, 56, 0.05) 0%, transparent 50%);
+        }
+
+        .faq-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .faq-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--cream);
+        }
+
+        .faq-header p {
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--gold);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 30px;
+            background: transparent;
+            border: none;
+            color: var(--cream);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .faq-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+            font-weight: 300;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .faq-answer.active {
+            max-height: 200px;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 30px;
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header {
+                padding: 60px 0 40px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+                margin: 20px 0;
+            }
+
+            .pricing-card {
+                padding: 35px 25px;
+            }
+
+            .billing-toggle {
+                flex-direction: column;
+                gap: 20px;
+                padding: 25px;
+            }
+
+            .faq-question {
+                padding: 25px 20px;
+                font-size: 1.1rem;
+            }
+
+            .faq-answer-content {
+                padding: 0 20px 25px;
+            }
+
+            .price-amount {
+                font-size: 3rem;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .faq-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Animations */
+        .pricing-card {
+            animation: slideUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.2s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.4s; }
+        .pricing-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .faq-item {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .faq-item:nth-child(1) { animation-delay: 0.8s; }
+        .faq-item:nth-child(2) { animation-delay: 0.9s; }
+        .faq-item:nth-child(3) { animation-delay: 1.0s; }
+        .faq-item:nth-child(4) { animation-delay: 1.1s; }
+        .faq-item:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            animation: headerFade 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes headerFade {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1>Exceptional Plans for Extraordinary Growth</h1>
+                <p>Premium pricing crafted for discerning businesses. Transparent, scalable, and designed to elevate your success.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="billing-section">
+        <div class="container">
+            <div class="billing-toggle">
+                <span class="toggle-label active" id="monthlyLabel">Monthly</span>
+                <div class="toggle-switch" id="toggleSwitch">
+                    <div class="toggle-knob"></div>
+                </div>
+                <span class="toggle-label" id="annualLabel">Annual</span>
+                <span class="discount-badge">Save 20%</span>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-description">Crafted for individuals and emerging teams ready to make their mark in the digital landscape.</p>
+                    <div class="price">
+                        <span class="price-amount" id="starterPrice">$39</span>
+                        <span class="price-period">/month</span>
+                        <div class="price-note" id="starterNote">Billed monthly</div>
+                    </div>
+                    <ul class="features">
+                        <li>Up to 5 team members</li>
+                        <li>25GB premium storage</li>
+                        <li>Advanced analytics dashboard</li>
+                        <li>Priority email support</li>
+                        <li>Mobile & desktop apps</li>
+                        <li>SSL security included</li>
+                    </ul>
+                    <button class="cta-button">Begin Your Journey</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card featured">
+                    <h3 class="plan-name">Professional</h3>
+                    <p class="plan-description">The perfect choice for ambitious businesses scaling their operations with sophistication and precision.</p>
+                    <div class="price">
+                        <span class="price-amount" id="proPrice">$99</span>
+                        <span class="price-period">/month</span>
+                        <div class="price-note" id="proNote">Billed monthly</div>
+                    </div>
+                    <ul class="features">
+                        <li>Up to 25 team members</li>
+                        <li>250GB premium storage</li>
+                        <li>Advanced analytics & insights</li>
+                        <li>24/7 priority support</li>
+                        <li>API access & integrations</li>
+                        <li>Custom workflows</li>
+                        <li>Enhanced security suite</li>
+                        <li>White-label options</li>
+                    </ul>
+                    <button class="cta-button">Elevate Your Business</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <p class="plan-description">Unlimited potential for visionary organizations demanding excellence at every level of operation.</p>
+                    <div class="price">
+                        <span class="price-amount" id="enterprisePrice">$249</span>
+                        <span class="price-period">/month</span>
+                        <div class="price-note" id="enterpriseNote">Billed monthly</div>
+                    </div>
+                    <ul class="features">
+                        <li>Unlimited team members</li>
+                        <li>Unlimited premium storage</li>
+                        <li>Custom analytics platform</li>
+                        <li>Dedicated success manager</li>
+                        <li>Full API access</li>
+                        <li>Custom integrations</li>
+                        <li>Enterprise-grade security</li>
+                        <li>On-premise deployment</li>
+                        <li>SLA guarantee (99.9%)</li>
+                        <li>Custom training programs</li>
+                    </ul>
+                    <button class="cta-button">Schedule Consultation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-content">
+                <div class="faq-header art-deco-border">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Comprehensive answers to guide your decision-making process</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I upgrade or modify my plan at any time?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Absolutely. Our flexible system allows seamless plan transitions at any moment. Upgrades take effect immediately, while downgrades are processed at your next billing cycle with prorated adjustments.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do you offer a complimentary trial period?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes, we provide a comprehensive 14-day trial with full access to all premium features. No payment information required to begin—simply experience the excellence firsthand.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What payment methods and currencies do you support?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                We accept major credit cards, PayPal, wire transfers, and offer multi-currency billing in USD, EUR, GBP, and CAD. Enterprise clients can arrange custom payment terms through our dedicated team.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is there flexibility in subscription management?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Complete flexibility is our commitment. Cancel anytime with continued access through your current billing period. Pause subscriptions for up to 6 months, or adjust team sizes as needed.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Are special rates available for educational or nonprofit organizations?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                We proudly support education and nonprofit initiatives with substantial discounts of up to 40%. Contact our specialized team with verification documents to explore your eligible benefits.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Billing toggle functionality
+        const toggleSwitch = document.getElementById('toggleSwitch');
+        const monthlyLabel = document.getElementById('monthlyLabel');
+        const annualLabel = document.getElementById('annualLabel');
+        
+        const starterPrice = document.getElementById('starterPrice');
+        const proPrice = document.getElementById('proPrice');
+        const enterprisePrice = document.getElementById('enterprisePrice');
+        
+        const starterNote = document.getElementById('starterNote');
+        const proNote = document.getElementById('proNote');
+        const enterpriseNote = document.getElementById('enterpriseNote');
+
+        const monthlyPrices = { starter: 39, pro: 99, enterprise: 249 };
+        const annualPrices = { starter: 31, pro: 79, enterprise: 199 }; // 20% discount
+
+        let isAnnual = false;
+
+        toggleSwitch.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            toggleSwitch.classList.toggle('active');
+            
+            if (isAnnual) {
+                monthlyLabel.classList.remove('active');
+                annualLabel.classList.add('active');
+                
+                starterPrice.textContent = `$${annualPrices.starter}`;
+                proPrice.textContent = `$${annualPrices.pro}`;
+                enterprisePrice.textContent = `$${annualPrices.enterprise}`;
+                
+                starterNote.textContent = 'Billed annually';
+                proNote.textContent = 'Billed annually';
+                enterpriseNote.textContent = 'Billed annually';
+            } else {
+                monthlyLabel.classList.add('active');
+                annualLabel.classList.remove('active');
+                
+                starterPrice.textContent = `$${monthlyPrices.starter}`;
+                proPrice.textContent = `$${monthlyPrices.pro}`;
+                enterprisePrice.textContent = `$${monthlyPrices.enterprise}`;
+                
+                starterNote.textContent = 'Billed monthly';
+                proNote.textContent = 'Billed monthly';
+                enterpriseNote.textContent = 'Billed monthly';
+            }
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-answer').classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll behavior for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color system using OKLCH */
+            --brand-hue: 220;
+            --surface-bg: oklch(0.08 0.008 var(--brand-hue)); /* very dark with subtle blue tint */
+            --surface-elevated: oklch(0.12 0.008 var(--brand-hue));
+            --surface-interactive: oklch(0.16 0.008 var(--brand-hue));
+            --border-subtle: oklch(0.22 0.006 var(--brand-hue));
+            --border-strong: oklch(0.35 0.005 var(--brand-hue));
+            
+            --text-primary: oklch(0.92 0.005 var(--brand-hue));
+            --text-secondary: oklch(0.68 0.004 var(--brand-hue));
+            --text-tertiary: oklch(0.52 0.003 var(--brand-hue));
+            
+            --accent-primary: oklch(0.65 0.15 var(--brand-hue));
+            --accent-hover: oklch(0.58 0.15 var(--brand-hue));
+            --accent-active: oklch(0.52 0.15 var(--brand-hue));
+            
+            --success: oklch(0.65 0.12 142);
+            --warning: oklch(0.75 0.12 45);
+            --danger: oklch(0.65 0.15 15);
+            
+            /* Spacing scale */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 12px;
+            --space-lg: 16px;
+            --space-xl: 24px;
+            --space-2xl: 32px;
+            --space-3xl: 48px;
+            --space-4xl: 64px;
+            
+            /* Typography */
+            --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', Consolas, monospace;
+            
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background: var(--surface-bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+        
+        .header {
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            margin: var(--space-sm) 0 0 0;
+            font-size: 1rem;
+        }
+        
+        .settings-nav {
+            display: flex;
+            gap: var(--space-xs);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: var(--space-3xl);
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            background: none;
+            border: none;
+            padding: var(--space-lg) var(--space-xl);
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s ease-out;
+            font-family: inherit;
+            font-weight: 500;
+        }
+        
+        .nav-tab:hover {
+            color: var(--text-primary);
+            background: var(--surface-elevated);
+        }
+        
+        .nav-tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+        }
+        
+        .settings-section {
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 0 0 var(--space-xl) 0;
+            color: var(--text-primary);
+        }
+        
+        .settings-grid {
+            display: grid;
+            gap: var(--space-2xl);
+            container-type: inline-size;
+        }
+        
+        @container (min-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-3xl);
+            }
+        }
+        
+        .setting-group {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            container-type: inline-size;
+        }
+        
+        .group-title {
+            font-weight: 600;
+            margin: 0 0 var(--space-lg) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .group-title-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+        
+        .field {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .field:last-child {
+            margin-bottom: 0;
+        }
+        
+        .field-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+        
+        .field-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+        
+        .input {
+            width: 100%;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md) var(--space-lg);
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: border-color 0.15s ease-out;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        .input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right var(--space-md) center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: var(--space-3xl);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--border-strong);
+            border-radius: 24px;
+            transition: 0.15s ease-out;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.15s ease-out;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--accent-primary);
+        }
+        
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+        
+        .toggle-field {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--space-lg);
+        }
+        
+        .toggle-field .field-info {
+            flex: 1;
+        }
+        
+        .button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: var(--space-md) var(--space-xl);
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease-out;
+        }
+        
+        .button:hover {
+            background: var(--accent-hover);
+        }
+        
+        .button:active {
+            background: var(--accent-active);
+        }
+        
+        .button-secondary {
+            background: var(--surface-interactive);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+        
+        .button-secondary:hover {
+            background: var(--border-subtle);
+            border-color: var(--border-strong);
+        }
+        
+        .button-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .button-danger:hover {
+            background: oklch(0.55 0.15 15);
+        }
+        
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .plan-badge {
+            background: var(--accent-primary);
+            color: white;
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .usage-bar {
+            background: var(--surface-bg);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: var(--space-sm);
+        }
+        
+        .usage-fill {
+            height: 100%;
+            background: var(--accent-primary);
+            border-radius: 4px;
+            transition: width 0.3s ease-out;
+        }
+        
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: var(--surface-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: var(--space-md);
+        }
+        
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface-interactive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        
+        .member-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .member-name {
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .member-email {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        .member-role {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-left: var(--space-md);
+        }
+        
+        .actions-bar {
+            background: var(--surface-elevated);
+            border-top: 1px solid var(--border-subtle);
+            padding: var(--space-xl);
+            margin: var(--space-3xl) -var(--space-xl) -var(--space-xl);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            display: flex;
+            gap: var(--space-md);
+            justify-content: flex-end;
+        }
+        
+        .security-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-lg);
+            background: var(--surface-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+        }
+        
+        .security-info h4 {
+            margin: 0 0 var(--space-xs) 0;
+            font-weight: 500;
+        }
+        
+        .security-info p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .status-indicator {
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-enabled {
+            background: oklch(0.25 0.08 142);
+            color: var(--success);
+        }
+        
+        .status-disabled {
+            background: oklch(0.25 0.08 15);
+            color: var(--danger);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-lg);
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+            }
+            
+            .setting-group {
+                padding: var(--space-xl);
+            }
+            
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Account Settings</h1>
+            <p>Manage your account, preferences, and workspace configuration</p>
+        </header>
+        
+        <nav class="settings-nav">
+            <button class="nav-tab active" data-tab="profile">Profile</button>
+            <button class="nav-tab" data-tab="notifications">Notifications</button>
+            <button class="nav-tab" data-tab="security">Security</button>
+            <button class="nav-tab" data-tab="billing">Billing</button>
+            <button class="nav-tab" data-tab="team">Team</button>
+        </nav>
+        
+        <main>
+            <!-- Profile Section -->
+            <section class="settings-section active" id="profile">
+                <h2 class="section-title">Profile Information</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                            Basic Information
+                        </h3>
+                        
+                        <div class="avatar">AL</div>
+                        
+                        <div class="field">
+                            <label class="field-label" for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="input" value="Alex Thompson">
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="input" value="alex@company.com">
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label" for="title">Job Title</label>
+                            <input type="text" id="title" class="input" value="Engineering Manager">
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
+                            </svg>
+                            Preferences
+                        </h3>
+                        
+                        <div class="field">
+                            <label class="field-label" for="timezone">Timezone</label>
+                            <select id="timezone" class="input select">
+                                <option>Pacific Time (PT)</option>
+                                <option>Mountain Time (MT)</option>
+                                <option>Central Time (CT)</option>
+                                <option>Eastern Time (ET)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label" for="language">Language</label>
+                            <select id="language" class="input select">
+                                <option>English (US)</option>
+                                <option>English (UK)</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                            </select>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label" for="dateFormat">Date Format</label>
+                            <select id="dateFormat" class="input select">
+                                <option>MM/DD/YYYY</option>
+                                <option>DD/MM/YYYY</option>
+                                <option>YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Notifications Section -->
+            <section class="settings-section" id="notifications">
+                <h2 class="section-title">Notification Preferences</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
+                            </svg>
+                            Email Notifications
+                        </h3>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Project Updates</span>
+                                <div class="field-description">Receive notifications when projects are created, updated, or completed</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Team Activity</span>
+                                <div class="field-description">Get notified when team members join, leave, or change roles</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Security Alerts</span>
+                                <div class="field-description">Important security notifications and login alerts</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Marketing Updates</span>
+                                <div class="field-description">Product announcements and feature releases</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            Push Notifications
+                        </h3>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Urgent Alerts</span>
+                                <div class="field-description">Critical system alerts and security issues</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Task Mentions</span>
+                                <div class="field-description">When you're mentioned in tasks or comments</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Daily Summaries</span>
+                                <div class="field-description">Daily digest of workspace activity</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Security Section -->
+            <section class="settings-section" id="security">
+                <h2 class="section-title">Security & Access</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Authentication
+                        </h3>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Password</h4>
+                                <p>Last changed 3 months ago</p>
+                            </div>
+                            <button class="button button-secondary">Change</button>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Two-Factor Authentication</h4>
+                                <p>Authenticator app enabled</p>
+                            </div>
+                            <span class="status-indicator status-enabled">Enabled</span>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Recovery Codes</h4>
+                                <p>8 codes remaining</p>
+                            </div>
+                            <button class="button button-secondary">View</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h12a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 2a1 1 0 100 2h2a1 1 0 100-2h-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            Active Sessions
+                        </h3>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>MacBook Pro • Chrome</h4>
+                                <p>San Francisco, CA • Current session</p>
+                            </div>
+                            <span class="status-indicator status-enabled">Active</span>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>iPhone • Safari</h4>
+                                <p>San Francisco, CA • 2 hours ago</p>
+                            </div>
+                            <button class="button button-danger">Revoke</button>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>iPad • Safari</h4>
+                                <p>San Francisco, CA • 1 day ago</p>
+                            </div>
+                            <button class="button button-danger">Revoke</button>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-lg);">
+                            <button class="button button-danger">Sign out all other devices</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Billing Section -->
+            <section class="settings-section" id="billing">
+                <h2 class="section-title">Billing & Usage</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"></path>
+                            </svg>
+                            Current Plan
+                        </h3>
+                        
+                        <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg);">
+                            <span class="plan-badge">Pro Plan</span>
+                            <span style="font-weight: 500;">$29/month</span>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label">Team Members</label>
+                            <p style="margin: var(--space-xs) 0;">8 of 15 used</p>
+                            <div class="usage-bar">
+                                <div class="usage-fill" style="width: 53%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label">Storage</label>
+                            <p style="margin: var(--space-xs) 0;">127 GB of 500 GB used</p>
+                            <div class="usage-bar">
+                                <div class="usage-fill" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-xl); display: flex; gap: var(--space-md);">
+                            <button class="button">Upgrade Plan</button>
+                            <button class="button button-secondary">View Usage</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"></path>
+                                <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"></path>
+                            </svg>
+                            Payment Method
+                        </h3>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>•••• •••• •••• 4567</h4>
+                                <p>Expires 12/26</p>
+                            </div>
+                            <button class="button button-secondary">Update</button>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label">Billing Email</label>
+                            <input type="email" class="input" value="billing@company.com">
+                            <div class="field-description">Where invoices are sent</div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="field-label">Next Billing Date</label>
+                            <p style="margin: 0; color: var(--text-secondary);">May 15, 2026</p>
+                        </div>
+                        
+                        <div style="margin-top: var(--space-xl);">
+                            <button class="button button-secondary">View Billing History</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Team Section -->
+            <section class="settings-section" id="team">
+                <h2 class="section-title">Team Management</h2>
+                <div class="settings-grid">
+                    <div class="setting-group" style="grid-column: 1 / -1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl);">
+                            <h3 class="group-title" style="margin: 0;">
+                                <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM9 8a2 2 0 100-4 2 2 0 000 4zM17 20a1 1 0 100-2v-5a8 8 0 10-16 0v5a1 1 0 100 2H17z"></path>
+                                </svg>
+                                Team Members
+                            </h3>
+                            <button class="button">Invite Member</button>
+                        </div>
+                        
+                        <div style="display: grid; gap: var(--space-lg);">
+                            <div class="team-member">
+                                <div class="member-avatar">AT</div>
+                                <div class="member-info">
+                                    <div class="member-name">Alex Thompson</div>
+                                    <div class="member-email">alex@company.com</div>
+                                </div>
+                                <div class="member-role">Owner</div>
+                                <button class="button button-secondary" disabled>Manage</button>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">SJ</div>
+                                <div class="member-info">
+                                    <div class="member-name">Sarah Johnson</div>
+                                    <div class="member-email">sarah@company.com</div>
+                                </div>
+                                <div class="member-role">Admin</div>
+                                <button class="button button-secondary">Manage</button>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">MC</div>
+                                <div class="member-info">
+                                    <div class="member-name">Mike Chen</div>
+                                    <div class="member-email">mike@company.com</div>
+                                </div>
+                                <div class="member-role">Editor</div>
+                                <button class="button button-secondary">Manage</button>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">EW</div>
+                                <div class="member-info">
+                                    <div class="member-name">Emma Wilson</div>
+                                    <div class="member-email">emma@company.com</div>
+                                </div>
+                                <div class="member-role">Viewer</div>
+                                <button class="button button-secondary">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
+                            </svg>
+                            Workspace Settings
+                        </h3>
+                        
+                        <div class="field">
+                            <label class="field-label" for="workspaceName">Workspace Name</label>
+                            <input type="text" id="workspaceName" class="input" value="Acme Corp Engineering">
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Public Workspace</span>
+                                <div class="field-description">Allow anyone with the link to join</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="field toggle-field">
+                            <div class="field-info">
+                                <span class="field-label">Guest Access</span>
+                                <div class="field-description">Allow guests to view projects</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3 class="group-title">
+                            <svg class="group-title-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                            </svg>
+                            Danger Zone
+                        </h3>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Transfer Ownership</h4>
+                                <p>Transfer workspace to another team member</p>
+                            </div>
+                            <button class="button button-secondary">Transfer</button>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-info">
+                                <h4>Delete Workspace</h4>
+                                <p>Permanently delete this workspace and all data</p>
+                            </div>
+                            <button class="button button-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Save Actions -->
+        <div class="actions-bar">
+            <button class="button button-secondary">Reset Changes</button>
+            <button class="button">Save Changes</button>
+        </div>
+    </div>
+    
+    <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.settings-section');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.dataset.tab;
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update active section
+                sections.forEach(s => s.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Track changes
+        let hasChanges = false;
+        const inputs = document.querySelectorAll('input, select');
+        const saveBtn = document.querySelector('.actions-bar .button:last-child');
+        const resetBtn = document.querySelector('.actions-bar .button:first-child');
+        
+        function updateSaveState() {
+            if (hasChanges) {
+                saveBtn.textContent = 'Save Changes';
+                saveBtn.style.background = 'var(--accent-primary)';
+                resetBtn.disabled = false;
+                resetBtn.style.opacity = '1';
+            } else {
+                saveBtn.textContent = 'Saved';
+                saveBtn.style.background = 'var(--success)';
+                resetBtn.disabled = true;
+                resetBtn.style.opacity = '0.5';
+            }
+        }
+        
+        inputs.forEach(input => {
+            const originalValue = input.type === 'checkbox' ? input.checked : input.value;
+            
+            input.addEventListener('input', () => {
+                const currentValue = input.type === 'checkbox' ? input.checked : input.value;
+                hasChanges = currentValue !== originalValue;
+                updateSaveState();
+            });
+        });
+        
+        // Save changes
+        saveBtn.addEventListener('click', () => {
+            if (hasChanges) {
+                // Simulate save
+                hasChanges = false;
+                updateSaveState();
+                
+                // Show feedback
+                const originalText = saveBtn.textContent;
+                saveBtn.textContent = 'Saving...';
+                setTimeout(() => {
+                    updateSaveState();
+                    setTimeout(() => {
+                        saveBtn.textContent = 'Save Changes';
+                        saveBtn.style.background = 'var(--accent-primary)';
+                    }, 1500);
+                }, 800);
+            }
+        });
+        
+        // Reset changes
+        resetBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset all changes?')) {
+                window.location.reload();
+            }
+        });
+        
+        // Initialize save state
+        updateSaveState();
+        
+        // Animate usage bars on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const usageBars = document.querySelectorAll('.usage-fill');
+            usageBars.forEach(bar => {
+                const finalWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = finalWidth;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

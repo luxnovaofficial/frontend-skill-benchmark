@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            padding: 24px 0;
+        }
+
+        .nav-group {
+            margin-bottom: 32px;
+        }
+
+        .nav-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 0 24px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .nav-item:hover {
+            background: #f1f5f9;
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, var(--primary-color)10, transparent);
+            color: var(--primary-color);
+            font-weight: 500;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.6;
+        }
+
+        .nav-item.active .nav-icon {
+            opacity: 1;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            background: var(--background);
+        }
+
+        .content-header {
+            background: var(--surface);
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .content-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .content-description {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .content-body {
+            padding: 32px;
+            max-width: 800px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Form Styles */
+        .form-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-group-description {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .form-field {
+            margin-bottom: 24px;
+        }
+
+        .form-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        /* Input Styles */
+        .input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: var(--surface);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+        }
+
+        .select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 14px;
+            background: var(--surface);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle.active {
+            background: var(--primary-color);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-item:hover {
+            border-color: var(--primary-color);
+            background: rgb(37 99 235 / 0.05);
+        }
+
+        .radio-item.selected {
+            border-color: var(--primary-color);
+            background: rgb(37 99 235 / 0.1);
+        }
+
+        .radio-input {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .button-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .button-secondary {
+            background: var(--surface);
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+
+        .button-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--primary-color);
+        }
+
+        .button-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .button-danger:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Action Bar */
+        .action-bar {
+            background: var(--surface);
+            padding: 24px 32px;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .unsaved-indicator {
+            display: none;
+            color: var(--warning-color);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .unsaved-indicator.show {
+            display: block;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            background: rgb(239 68 68 / 0.05);
+            border: 2px solid rgb(239 68 68 / 0.2);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .danger-zone-title {
+            color: var(--danger-color);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .danger-zone-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            min-width: 320px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger-color);
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .toast-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-body {
+                padding: 16px;
+            }
+
+            .action-bar {
+                padding: 16px;
+            }
+
+            .form-group {
+                padding: 16px;
+            }
+        }
+
+        /* Icons */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Settings</div>
+                <div class="sidebar-subtitle">Configure your preferences</div>
+            </div>
+            
+            <div class="sidebar-nav">
+                <div class="nav-group">
+                    <div class="nav-group-title">General</div>
+                    <button class="nav-item active" data-section="general">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7V10C2 16.1 6.14 21.32 11.5 22H12.5C17.86 21.32 22 16.1 22 10V7L12 2M12 4.16L19 7.92V10C19 15.17 15.85 19.71 12 20.5C8.15 19.71 5 15.17 5 10V7.92L12 4.16M16 10C16 12.21 14.21 14 12 14S8 12.21 8 10 9.79 6 12 6 16 7.79 16 10Z"/>
+                        </svg>
+                        General Settings
+                    </button>
+                    <button class="nav-item" data-section="account">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                        </svg>
+                        Account & Profile
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Privacy & Security</div>
+                    <button class="nav-item" data-section="privacy">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16.2V16H7.8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,10V11H13.5V10C13.5,8.7 12.8,8.2 12,8.2Z"/>
+                        </svg>
+                        Privacy & Security
+                    </button>
+                    <button class="nav-item" data-section="notifications">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A2,2 0 0,1 14,4V4.5C17.5,5.83 20,9.16 20,13V18L22,20V21H2V20L4,18V13C4,9.16 6.5,5.83 10,4.5V4A2,2 0 0,1 12,2Z"/>
+                        </svg>
+                        Notifications
+                    </button>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Advanced</div>
+                    <button class="nav-item" data-section="advanced">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+                        </svg>
+                        Advanced Settings
+                    </button>
+                    <button class="nav-item" data-section="danger">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/>
+                        </svg>
+                        Danger Zone
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1 class="content-title" id="sectionTitle">General Settings</h1>
+                <p class="content-description" id="sectionDescription">Configure your general preferences and application behavior.</p>
+            </header>
+
+            <!-- Content Body -->
+            <div class="content-body">
+                <!-- General Settings Section -->
+                <section class="section active" id="general">
+                    <div class="form-group">
+                        <h3 class="form-group-title">Appearance</h3>
+                        <p class="form-group-description">Customize how the application looks and feels.</p>
+                        
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Dark Mode</label>
+                                    <div class="form-description">Use dark theme throughout the application</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="theme">Color Theme</label>
+                            <select class="select" id="theme">
+                                <option value="blue">Blue (Default)</option>
+                                <option value="green">Green</option>
+                                <option value="purple">Purple</option>
+                                <option value="red">Red</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="language">Language</label>
+                            <select class="select" id="language">
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                                <option value="fr">Français</option>
+                                <option value="de">Deutsch</option>
+                                <option value="zh">中文</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="form-group-title">Performance</h3>
+                        <p class="form-group-description">Optimize application performance and resource usage.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Hardware Acceleration</label>
+                                    <div class="form-description">Use GPU acceleration when available</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Auto-save</label>
+                                    <div class="form-description">Automatically save changes every 30 seconds</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Account & Profile Section -->
+                <section class="section" id="account">
+                    <div class="form-group">
+                        <h3 class="form-group-title">Profile Information</h3>
+                        <p class="form-group-description">Update your personal information and profile settings.</p>
+                        
+                        <div class="form-field">
+                            <label class="form-label" for="fullName">Full Name</label>
+                            <input type="text" class="input" id="fullName" value="John Doe" onchange="markUnsaved()">
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" class="input" id="email" value="john.doe@example.com" onchange="markUnsaved()">
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="bio">Bio</label>
+                            <textarea class="input" id="bio" rows="4" placeholder="Tell us about yourself..." onchange="markUnsaved()"></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="timezone">Timezone</label>
+                            <select class="select" id="timezone" onchange="markUnsaved()">
+                                <option value="UTC-8">Pacific Time (UTC-8)</option>
+                                <option value="UTC-7">Mountain Time (UTC-7)</option>
+                                <option value="UTC-6">Central Time (UTC-6)</option>
+                                <option value="UTC-5">Eastern Time (UTC-5)</option>
+                                <option value="UTC+0">GMT (UTC+0)</option>
+                                <option value="UTC+1">Central European Time (UTC+1)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="form-group-title">Profile Visibility</h3>
+                        <p class="form-group-description">Control who can see your profile information.</p>
+
+                        <div class="form-field">
+                            <label class="form-label">Who can see your profile?</label>
+                            <div class="radio-group">
+                                <div class="radio-item selected" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="visibility" value="public" checked>
+                                    <div>
+                                        <strong>Public</strong><br>
+                                        <small>Anyone can see your profile</small>
+                                    </div>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="visibility" value="friends">
+                                    <div>
+                                        <strong>Friends only</strong><br>
+                                        <small>Only your friends can see your profile</small>
+                                    </div>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="visibility" value="private">
+                                    <div>
+                                        <strong>Private</strong><br>
+                                        <small>Only you can see your profile</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Privacy & Security Section -->
+                <section class="section" id="privacy">
+                    <div class="form-group">
+                        <h3 class="form-group-title">Data Privacy</h3>
+                        <p class="form-group-description">Control how your data is collected and used.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Analytics Collection</label>
+                                    <div class="form-description">Allow anonymous usage analytics</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Crash Reporting</label>
+                                    <div class="form-description">Send crash reports to improve stability</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Data Export</label>
+                                    <div class="form-description">Allow data export to external services</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="form-group-title">Security</h3>
+                        <p class="form-group-description">Protect your account with advanced security features.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Two-Factor Authentication</label>
+                                    <div class="form-description">Add an extra layer of security to your account</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="sessionTimeout">Session Timeout</label>
+                            <select class="select" id="sessionTimeout">
+                                <option value="15">15 minutes</option>
+                                <option value="30" selected>30 minutes</option>
+                                <option value="60">1 hour</option>
+                                <option value="240">4 hours</option>
+                                <option value="never">Never</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section class="section" id="notifications">
+                    <div class="form-group">
+                        <h3 class="form-group-title">Email Notifications</h3>
+                        <p class="form-group-description">Choose what email notifications you'd like to receive.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Account Security</label>
+                                    <div class="form-description">Receive alerts about account security</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Product Updates</label>
+                                    <div class="form-description">Get notified about new features and updates</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Marketing Communications</label>
+                                    <div class="form-description">Receive promotional emails and newsletters</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="form-group-title">Push Notifications</h3>
+                        <p class="form-group-description">Control when you receive push notifications.</p>
+
+                        <div class="form-field">
+                            <label class="form-label">Notification Frequency</label>
+                            <div class="radio-group">
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="frequency" value="immediate">
+                                    <div>
+                                        <strong>Immediate</strong><br>
+                                        <small>Get notified right away</small>
+                                    </div>
+                                </div>
+                                <div class="radio-item selected" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="frequency" value="digest" checked>
+                                    <div>
+                                        <strong>Daily Digest</strong><br>
+                                        <small>Get a summary once per day</small>
+                                    </div>
+                                </div>
+                                <div class="radio-item" onclick="selectRadio(this)">
+                                    <input type="radio" class="radio-input" name="frequency" value="weekly">
+                                    <div>
+                                        <strong>Weekly Summary</strong><br>
+                                        <small>Get a summary once per week</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Advanced Settings Section -->
+                <section class="section" id="advanced">
+                    <div class="form-group">
+                        <h3 class="form-group-title">Developer Options</h3>
+                        <p class="form-group-description">Advanced settings for developers and power users.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Debug Mode</label>
+                                    <div class="form-description">Enable detailed logging and debug information</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="apiEndpoint">API Endpoint</label>
+                            <input type="text" class="input" id="apiEndpoint" value="https://api.example.com/v1" onchange="markUnsaved()">
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="logLevel">Log Level</label>
+                            <select class="select" id="logLevel">
+                                <option value="error">Error</option>
+                                <option value="warn" selected>Warning</option>
+                                <option value="info">Info</option>
+                                <option value="debug">Debug</option>
+                                <option value="trace">Trace</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h3 class="form-group-title">Experimental Features</h3>
+                        <p class="form-group-description">Try out new features before they're officially released.</p>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">Beta Features</label>
+                                    <div class="form-description">Enable experimental features (may be unstable)</div>
+                                </div>
+                                <div class="toggle" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="toggle-container">
+                                <div>
+                                    <label class="form-label">WebGL Acceleration</label>
+                                    <div class="form-description">Use WebGL for enhanced graphics performance</div>
+                                </div>
+                                <div class="toggle active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Danger Zone Section -->
+                <section class="section" id="danger">
+                    <div class="danger-zone">
+                        <h3 class="danger-zone-title">Danger Zone</h3>
+                        <p class="danger-zone-description">
+                            These actions are permanent and cannot be undone. Please proceed with caution.
+                        </p>
+                        
+                        <div class="form-field">
+                            <label class="form-label">Reset All Settings</label>
+                            <div class="form-description">This will restore all settings to their default values.</div>
+                            <button class="button button-danger" onclick="confirmAction('reset')">Reset to Defaults</button>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Clear All Data</label>
+                            <div class="form-description">This will permanently delete all your data and preferences.</div>
+                            <button class="button button-danger" onclick="confirmAction('clear')">Clear All Data</button>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">Delete Account</label>
+                            <div class="form-description">This will permanently delete your account and all associated data.</div>
+                            <button class="button button-danger" onclick="confirmAction('delete')">Delete Account</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="unsaved-indicator" id="unsavedIndicator">
+                    You have unsaved changes
+                </div>
+                <div class="action-buttons">
+                    <button class="button button-secondary" onclick="cancelChanges()">Cancel</button>
+                    <button class="button button-primary" onclick="saveChanges()">Save Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // State management
+        let hasUnsavedChanges = false;
+        
+        // Section navigation
+        function switchSection(sectionId) {
+            // Remove active class from all nav items and sections
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            
+            // Add active class to clicked nav item and corresponding section
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update header content
+            const titles = {
+                general: { title: 'General Settings', description: 'Configure your general preferences and application behavior.' },
+                account: { title: 'Account & Profile', description: 'Manage your personal information and profile settings.' },
+                privacy: { title: 'Privacy & Security', description: 'Control your data privacy and account security settings.' },
+                notifications: { title: 'Notifications', description: 'Customize your notification preferences and frequency.' },
+                advanced: { title: 'Advanced Settings', description: 'Developer options and experimental features.' },
+                danger: { title: 'Danger Zone', description: 'Irreversible actions that affect your account and data.' }
+            };
+            
+            document.getElementById('sectionTitle').textContent = titles[sectionId].title;
+            document.getElementById('sectionDescription').textContent = titles[sectionId].description;
+        }
+        
+        // Toggle switch functionality
+        function toggleSwitch(toggle) {
+            toggle.classList.toggle('active');
+            markUnsaved();
+        }
+        
+        // Radio button selection
+        function selectRadio(item) {
+            const group = item.parentElement;
+            group.querySelectorAll('.radio-item').forEach(i => i.classList.remove('selected'));
+            item.classList.add('selected');
+            item.querySelector('input').checked = true;
+            markUnsaved();
+        }
+        
+        // Mark changes as unsaved
+        function markUnsaved() {
+            if (!hasUnsavedChanges) {
+                hasUnsavedChanges = true;
+                document.getElementById('unsavedIndicator').classList.add('show');
+            }
+        }
+        
+        // Save changes
+        function saveChanges() {
+            // Simulate API call
+            showToast('Settings saved successfully!', 'success');
+            hasUnsavedChanges = false;
+            document.getElementById('unsavedIndicator').classList.remove('show');
+        }
+        
+        // Cancel changes
+        function cancelChanges() {
+            if (hasUnsavedChanges) {
+                if (confirm('You have unsaved changes. Are you sure you want to cancel?')) {
+                    // Simulate restoring original values
+                    hasUnsavedChanges = false;
+                    document.getElementById('unsavedIndicator').classList.remove('show');
+                    showToast('Changes cancelled', 'error');
+                }
+            }
+        }
+        
+        // Confirm dangerous actions
+        function confirmAction(action) {
+            const messages = {
+                reset: 'Are you sure you want to reset all settings to defaults? This action cannot be undone.',
+                clear: 'Are you sure you want to clear all your data? This action cannot be undone.',
+                delete: 'Are you sure you want to delete your account? This action cannot be undone and you will lose all your data.'
+            };
+            
+            if (confirm(messages[action])) {
+                showToast(`${action.charAt(0).toUpperCase() + action.slice(1)} action completed`, 'error');
+            }
+        }
+        
+        // Toast notification system
+        function showToast(message, type = 'success', duration = 4000) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-title">${type === 'success' ? 'Success' : 'Error'}</div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Auto remove after duration
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation event listeners
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    switchSection(sectionId);
+                });
+            });
+            
+            // Form change listeners
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                element.addEventListener('change', markUnsaved);
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    if (e.key === 's') {
+                        e.preventDefault();
+                        saveChanges();
+                    } else if (e.key === 'Escape') {
+                        cancelChanges();
+                    }
+                }
+            });
+            
+            // Warn before leaving with unsaved changes
+            window.addEventListener('beforeunload', function(e) {
+                if (hasUnsavedChanges) {
+                    e.preventDefault();
+                    e.returnValue = '';
+                    return '';
+                }
+            });
+        });
+        
+        // Mobile sidebar toggle (if needed)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Responsive behavior
+        if (window.innerWidth <= 768) {
+            // Add mobile menu button if needed
+            const header = document.querySelector('.content-header');
+            const menuButton = document.createElement('button');
+            menuButton.innerHTML = '☰';
+            menuButton.style.cssText = 'position: absolute; left: 16px; top: 24px; background: none; border: none; font-size: 20px; cursor: pointer;';
+            menuButton.onclick = toggleSidebar;
+            header.appendChild(menuButton);
+        }
+    </script>
+</body>
+</html>

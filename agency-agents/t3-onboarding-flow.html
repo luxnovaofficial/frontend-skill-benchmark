@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Onboarding Flow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f1f5f9;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --bg-main: #ffffff;
+            --bg-secondary: #f8fafc;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: var(--text-primary);
+        }
+
+        .onboarding-container {
+            background: var(--bg-main);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-container {
+            padding: 2rem 2rem 1rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-header p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .progress-bar-container {
+            position: relative;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 4px;
+            width: 33.33%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .step-circle.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .step-indicator.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-container {
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step {
+            display: none;
+            animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-main);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition);
+        }
+
+        .form-error.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-success {
+            color: var(--success);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition);
+        }
+
+        .form-success.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.02);
+        }
+
+        .checkbox-item.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .checkbox-item.selected .checkbox-custom {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .checkbox-item.selected .checkbox-custom::after {
+            opacity: 1;
+        }
+
+        .checkbox-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .checkbox-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .confirmation-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .user-summary {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+        }
+
+        .summary-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .onboarding-container {
+                border-radius: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .form-container {
+                flex: 1;
+                padding: 1.5rem;
+            }
+
+            .progress-container {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .checkbox-item {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="progress-container">
+            <div class="progress-header">
+                <h1>Welcome aboard!</h1>
+                <p>Let's get your account set up in just a few steps</p>
+            </div>
+            
+            <div class="progress-bar-container" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Onboarding progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="steps-indicator">
+                <div class="step-indicator active" id="indicator-1">
+                    <div class="step-circle active">1</div>
+                    <div class="step-label">Account</div>
+                </div>
+                <div class="step-indicator" id="indicator-2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Preferences</div>
+                </div>
+                <div class="step-indicator" id="indicator-3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <!-- Step 1: Account Info -->
+            <div class="step active" id="step-1">
+                <h2 class="step-title">Create your account</h2>
+                <p class="step-description">Tell us a bit about yourself to get started</p>
+                
+                <form id="accountForm">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" class="form-input" required>
+                        <div class="form-error" id="fullName-error"></div>
+                        <div class="form-success" id="fullName-success"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                        <div class="form-error" id="email-error"></div>
+                        <div class="form-success" id="email-success"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password *</label>
+                        <input type="password" id="password" name="password" class="form-input" required>
+                        <div class="form-error" id="password-error"></div>
+                        <div class="form-success" id="password-success"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" class="form-label">Company (Optional)</label>
+                        <input type="text" id="company" name="company" class="form-input">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-primary" id="nextStep1">Continue</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Preferences -->
+            <div class="step" id="step-2">
+                <h2 class="step-title">Set your preferences</h2>
+                <p class="step-description">Choose what matters most to you</p>
+                
+                <form id="preferencesForm">
+                    <div class="form-group">
+                        <label class="form-label">Interests (Select all that apply) *</label>
+                        <div class="checkbox-group" id="interestsGroup">
+                            <div class="checkbox-item" data-value="technology">
+                                <div class="checkbox-custom"></div>
+                                <div class="checkbox-content">
+                                    <h3>Technology & Innovation</h3>
+                                    <p>Latest trends in tech, AI, and digital transformation</p>
+                                </div>
+                            </div>
+                            <div class="checkbox-item" data-value="business">
+                                <div class="checkbox-custom"></div>
+                                <div class="checkbox-content">
+                                    <h3>Business & Finance</h3>
+                                    <p>Market insights, investment strategies, and business growth</p>
+                                </div>
+                            </div>
+                            <div class="checkbox-item" data-value="design">
+                                <div class="checkbox-custom"></div>
+                                <div class="checkbox-content">
+                                    <h3>Design & Creativity</h3>
+                                    <p>UI/UX trends, creative inspiration, and design thinking</p>
+                                </div>
+                            </div>
+                            <div class="checkbox-item" data-value="marketing">
+                                <div class="checkbox-custom"></div>
+                                <div class="checkbox-content">
+                                    <h3>Marketing & Growth</h3>
+                                    <p>Digital marketing, growth hacking, and customer acquisition</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-error" id="interests-error"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" id="prevStep2">Back</button>
+                        <button type="button" class="btn btn-primary" id="nextStep2">Continue</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="step" id="step-3">
+                <div class="confirmation-card">
+                    <div class="success-icon"></div>
+                    <h2 class="step-title">Welcome to the team!</h2>
+                    <p class="step-description">Your account has been successfully created</p>
+                </div>
+                
+                <div class="user-summary" id="userSummary">
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Account Summary</h3>
+                    <!-- Summary items will be populated by JavaScript -->
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" id="prevStep3">Back</button>
+                    <button type="button" class="btn btn-primary" id="getStarted">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class OnboardingFlow {
+            constructor() {
+                this.currentStep = 1;
+                this.maxSteps = 3;
+                this.userData = {};
+                this.selectedInterests = new Set();
+                
+                this.initializeEventListeners();
+                this.initializeValidation();
+            }
+
+            initializeEventListeners() {
+                // Step navigation
+                document.getElementById('nextStep1').addEventListener('click', () => this.handleStep1Next());
+                document.getElementById('nextStep2').addEventListener('click', () => this.handleStep2Next());
+                document.getElementById('prevStep2').addEventListener('click', () => this.goToStep(1));
+                document.getElementById('prevStep3').addEventListener('click', () => this.goToStep(2));
+                document.getElementById('getStarted').addEventListener('click', () => this.handleComplete());
+
+                // Interest selection
+                document.querySelectorAll('.checkbox-item').forEach(item => {
+                    item.addEventListener('click', () => this.toggleInterest(item));
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.toggleInterest(item);
+                        }
+                    });
+                    item.setAttribute('tabindex', '0');
+                    item.setAttribute('role', 'checkbox');
+                    item.setAttribute('aria-checked', 'false');
+                });
+
+                // Real-time validation
+                ['fullName', 'email', 'password'].forEach(field => {
+                    const input = document.getElementById(field);
+                    input.addEventListener('input', () => this.validateField(field));
+                    input.addEventListener('blur', () => this.validateField(field));
+                });
+            }
+
+            initializeValidation() {
+                // Add ARIA attributes for accessibility
+                document.querySelectorAll('.form-input').forEach(input => {
+                    input.setAttribute('aria-describedby', `${input.id}-error`);
+                });
+            }
+
+            validateField(fieldName) {
+                const input = document.getElementById(fieldName);
+                const errorElement = document.getElementById(`${fieldName}-error`);
+                const successElement = document.getElementById(`${fieldName}-success`);
+                let isValid = true;
+                let errorMessage = '';
+
+                // Clear previous states
+                input.classList.remove('error', 'success');
+                errorElement.classList.remove('visible');
+                successElement.classList.remove('visible');
+
+                switch (fieldName) {
+                    case 'fullName':
+                        if (!input.value.trim()) {
+                            errorMessage = 'Full name is required';
+                            isValid = false;
+                        } else if (input.value.trim().length < 2) {
+                            errorMessage = 'Name must be at least 2 characters';
+                            isValid = false;
+                        }
+                        break;
+
+                    case 'email':
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!input.value.trim()) {
+                            errorMessage = 'Email address is required';
+                            isValid = false;
+                        } else if (!emailRegex.test(input.value)) {
+                            errorMessage = 'Please enter a valid email address';
+                            isValid = false;
+                        }
+                        break;
+
+                    case 'password':
+                        if (!input.value) {
+                            errorMessage = 'Password is required';
+                            isValid = false;
+                        } else if (input.value.length < 8) {
+                            errorMessage = 'Password must be at least 8 characters';
+                            isValid = false;
+                        } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(input.value)) {
+                            errorMessage = 'Password must contain uppercase, lowercase, and number';
+                            isValid = false;
+                        }
+                        break;
+                }
+
+                if (!isValid) {
+                    input.classList.add('error');
+                    input.setAttribute('aria-invalid', 'true');
+                    errorElement.textContent = errorMessage;
+                    errorElement.classList.add('visible');
+                } else if (input.value.trim()) {
+                    input.classList.add('success');
+                    input.setAttribute('aria-invalid', 'false');
+                    successElement.textContent = 'Looks good!';
+                    successElement.classList.add('visible');
+                }
+
+                return isValid;
+            }
+
+            validateStep1() {
+                const fields = ['fullName', 'email', 'password'];
+                let allValid = true;
+
+                fields.forEach(field => {
+                    if (!this.validateField(field)) {
+                        allValid = false;
+                    }
+                });
+
+                return allValid;
+            }
+
+            validateStep2() {
+                const errorElement = document.getElementById('interests-error');
+                errorElement.classList.remove('visible');
+
+                if (this.selectedInterests.size === 0) {
+                    errorElement.textContent = 'Please select at least one interest';
+                    errorElement.classList.add('visible');
+                    return false;
+                }
+
+                return true;
+            }
+
+            toggleInterest(item) {
+                const value = item.dataset.value;
+                
+                if (this.selectedInterests.has(value)) {
+                    this.selectedInterests.delete(value);
+                    item.classList.remove('selected');
+                    item.setAttribute('aria-checked', 'false');
+                } else {
+                    this.selectedInterests.add(value);
+                    item.classList.add('selected');
+                    item.setAttribute('aria-checked', 'true');
+                }
+
+                // Clear any error message
+                const errorElement = document.getElementById('interests-error');
+                if (this.selectedInterests.size > 0) {
+                    errorElement.classList.remove('visible');
+                }
+            }
+
+            handleStep1Next() {
+                if (this.validateStep1()) {
+                    this.saveStep1Data();
+                    this.goToStep(2);
+                }
+            }
+
+            handleStep2Next() {
+                if (this.validateStep2()) {
+                    this.saveStep2Data();
+                    this.populateConfirmation();
+                    this.goToStep(3);
+                }
+            }
+
+            saveStep1Data() {
+                this.userData.fullName = document.getElementById('fullName').value;
+                this.userData.email = document.getElementById('email').value;
+                this.userData.company = document.getElementById('company').value;
+            }
+
+            saveStep2Data() {
+                this.userData.interests = Array.from(this.selectedInterests);
+            }
+
+            populateConfirmation() {
+                const summaryContainer = document.getElementById('userSummary');
+                const interestLabels = {
+                    technology: 'Technology & Innovation',
+                    business: 'Business & Finance',
+                    design: 'Design & Creativity',
+                    marketing: 'Marketing & Growth'
+                };
+
+                const summaryHTML = `
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Account Summary</h3>
+                    <div class="summary-item">
+                        <span class="summary-label">Name:</span>
+                        <span class="summary-value">${this.userData.fullName}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Email:</span>
+                        <span class="summary-value">${this.userData.email}</span>
+                    </div>
+                    ${this.userData.company ? `
+                        <div class="summary-item">
+                            <span class="summary-label">Company:</span>
+                            <span class="summary-value">${this.userData.company}</span>
+                        </div>
+                    ` : ''}
+                    <div class="summary-item">
+                        <span class="summary-label">Interests:</span>
+                        <span class="summary-value">${this.userData.interests.map(i => interestLabels[i]).join(', ')}</span>
+                    </div>
+                `;
+                
+                summaryContainer.innerHTML = summaryHTML;
+            }
+
+            goToStep(step) {
+                if (step < 1 || step > this.maxSteps) return;
+
+                // Hide current step
+                document.getElementById(`step-${this.currentStep}`).classList.remove('active');
+                document.getElementById(`indicator-${this.currentStep}`).classList.remove('active');
+                document.querySelector(`#indicator-${this.currentStep} .step-circle`).classList.remove('active');
+
+                // Mark previous steps as completed
+                if (step > this.currentStep) {
+                    document.querySelector(`#indicator-${this.currentStep} .step-circle`).classList.add('completed');
+                    document.querySelector(`#indicator-${this.currentStep} .step-circle`).textContent = '✓';
+                }
+
+                // Show new step
+                this.currentStep = step;
+                document.getElementById(`step-${step}`).classList.add('active');
+                document.getElementById(`indicator-${step}`).classList.add('active');
+                document.querySelector(`#indicator-${step} .step-circle`).classList.add('active');
+
+                // Update progress bar
+                this.updateProgressBar();
+
+                // Update ARIA attributes
+                document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', step);
+
+                // Focus management for accessibility
+                setTimeout(() => {
+                    const stepTitle = document.querySelector(`#step-${step} .step-title`);
+                    stepTitle.focus();
+                    stepTitle.setAttribute('tabindex', '-1');
+                }, 300);
+            }
+
+            updateProgressBar() {
+                const progressBar = document.getElementById('progressBar');
+                const percentage = (this.currentStep / this.maxSteps) * 100;
+                progressBar.style.width = `${percentage}%`;
+            }
+
+            handleComplete() {
+                // Simulate API call
+                const button = document.getElementById('getStarted');
+                button.textContent = 'Creating account...';
+                button.disabled = true;
+
+                setTimeout(() => {
+                    alert(`Welcome ${this.userData.fullName}! Your account has been created successfully.`);
+                    // In a real app, redirect to dashboard
+                    console.log('User data:', this.userData);
+                }, 2000);
+            }
+        }
+
+        // Initialize the onboarding flow when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new OnboardingFlow();
+        });
+
+        // Add smooth scroll behavior and focus management
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                // Ensure proper tab navigation within steps
+                const activeStep = document.querySelector('.step.active');
+                const focusableElements = activeStep.querySelectorAll(
+                    'input, button, [tabindex]:not([tabindex="-1"])'
+                );
+                
+                if (e.shiftKey && document.activeElement === focusableElements[0]) {
+                    e.preventDefault();
+                    focusableElements[focusableElements.length - 1].focus();
+                } else if (!e.shiftKey && document.activeElement === focusableElements[focusableElements.length - 1]) {
+                    e.preventDefault();
+                    focusableElements[0].focus();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

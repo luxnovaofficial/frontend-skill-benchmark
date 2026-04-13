@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color palette - sophisticated blue-gray base */
+            --hue: 215;
+            --surface-1: oklch(0.13 0.008 215); /* Darkest surface */
+            --surface-2: oklch(0.16 0.008 215); /* Cards, sidebar */
+            --surface-3: oklch(0.20 0.008 215); /* Elevated elements */
+            --surface-4: oklch(0.24 0.008 215); /* Interactive hover */
+            
+            --text-primary: oklch(0.94 0.006 215);
+            --text-secondary: oklch(0.75 0.008 215);
+            --text-tertiary: oklch(0.55 0.010 215);
+            
+            --accent-emerald: oklch(0.65 0.15 165); /* Success, growth */
+            --accent-amber: oklch(0.75 0.12 85);   /* Warning, attention */
+            --accent-coral: oklch(0.70 0.15 25);   /* Critical, decline */
+            --accent-azure: oklch(0.70 0.12 240);  /* Info, neutral action */
+            
+            --border-subtle: oklch(0.25 0.008 215);
+            --border-strong: oklch(0.35 0.010 215);
+            
+            /* Spacing scale - 4pt base */
+            --space-xs: 0.25rem; /* 4px */
+            --space-sm: 0.5rem;  /* 8px */
+            --space-md: 0.75rem; /* 12px */
+            --space-lg: 1rem;    /* 16px */
+            --space-xl: 1.5rem;  /* 24px */
+            --space-2xl: 2rem;   /* 32px */
+            --space-3xl: 3rem;   /* 48px */
+            --space-4xl: 4rem;   /* 64px */
+            
+            /* Typography */
+            --font-display: 'Albert Sans', sans-serif;
+            --font-body: 'Red Hat Text', sans-serif;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 oklch(0.05 0.008 215 / 0.3);
+            --shadow-md: 0 4px 8px 0 oklch(0.05 0.008 215 / 0.2), 0 2px 4px 0 oklch(0.05 0.008 215 / 0.3);
+            --shadow-lg: 0 8px 24px 0 oklch(0.05 0.008 215 / 0.25);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--surface-1);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        
+        .dashboard-container {
+            display: grid;
+            grid-template-areas: 
+                "sidebar header"
+                "sidebar main";
+            grid-template-columns: 280px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            grid-area: sidebar;
+            background: var(--surface-2);
+            border-right: 1px solid var(--border-subtle);
+            padding: var(--space-2xl) var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3xl);
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+        
+        .nav-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease-out;
+            position: relative;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--surface-3);
+            color: var(--text-primary);
+        }
+        
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: var(--accent-emerald);
+            border-radius: 2px;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+        
+        /* Header */
+        .header {
+            grid-area: header;
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 var(--space-3xl);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+            margin-right: var(--space-2xl);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--space-md) var(--space-xl) var(--space-md) var(--space-3xl);
+            background: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: all 0.2s ease-out;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-azure);
+            box-shadow: 0 0 0 3px oklch(0.70 0.12 240 / 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--space-lg);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-tertiary);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+        
+        .action-button {
+            position: relative;
+            padding: var(--space-md);
+            background: none;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+        }
+        
+        .action-button:hover {
+            background: var(--surface-3);
+            color: var(--text-primary);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-coral);
+            border-radius: 50%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--surface-3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease-out;
+        }
+        
+        .user-menu:hover {
+            background: var(--surface-4);
+        }
+        
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-azure));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--surface-1);
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            grid-area: main;
+            padding: var(--space-2xl) var(--space-3xl) var(--space-3xl);
+            overflow-y: auto;
+        }
+        
+        .content-header {
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .page-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+        
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .kpi-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-emerald);
+            opacity: 0;
+            transition: opacity 0.2s ease-out;
+        }
+        
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+        
+        .kpi-card.warning::before {
+            background: var(--accent-amber);
+        }
+        
+        .kpi-card.critical::before {
+            background: var(--accent-coral);
+        }
+        
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .kpi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .kpi-trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 6px;
+            background: oklch(0.65 0.15 165 / 0.1);
+            color: var(--accent-emerald);
+        }
+        
+        .kpi-trend.negative {
+            background: oklch(0.70 0.15 25 / 0.1);
+            color: var(--accent-coral);
+        }
+        
+        .kpi-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.02em;
+        }
+        
+        .kpi-comparison {
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Chart and Content Areas */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .chart-panel,
+        .activity-panel,
+        .status-panel {
+            background: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: var(--space-xl);
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .panel-action {
+            font-size: 0.85rem;
+            color: var(--accent-azure);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .panel-action:hover {
+            text-decoration: underline;
+        }
+        
+        /* Chart Area */
+        .chart-container {
+            height: 300px;
+            background: var(--surface-3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Activity Feed */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: var(--space-md);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--surface-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: var(--space-xs);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-text {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            gap: var(--space-lg);
+        }
+        
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-lg);
+            background: var(--surface-3);
+            border-radius: 12px;
+            transition: all 0.2s ease-out;
+        }
+        
+        .project-item:hover {
+            background: var(--surface-4);
+            transform: translateX(2px);
+        }
+        
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+        
+        .project-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .project-status {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        .project-progress {
+            width: 60px;
+            height: 4px;
+            background: var(--surface-1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-emerald);
+            border-radius: 2px;
+            transition: width 0.3s ease-out;
+        }
+        
+        .progress-fill.warning {
+            background: var(--accent-amber);
+        }
+        
+        /* Responsive Design */
+        @container (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .dashboard-container {
+                grid-template-areas: 
+                    "header"
+                    "main";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                padding: var(--space-xl);
+            }
+            
+            .header {
+                padding: 0 var(--space-xl);
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-actions {
+                gap: var(--space-sm);
+            }
+            
+            .user-info {
+                display: none;
+            }
+            
+            .search-container {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">Nexus</div>
+            
+            <nav>
+                <div class="nav-section">
+                    <div class="nav-label">Overview</div>
+                    <a href="#" class="nav-item active">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Analytics
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-label">Business</div>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Revenue
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                        </svg>
+                        Subscribers
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        Reports
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-label">Operations</div>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16.5c-.8 0-1.5.7-1.5 1.5v7c0 1.1-.9 2-2 2h-2v3h2c2.21 0 4-1.79 4-4v-3h2v6h2zm-6-5.5c0 .83-.67 1.5-1.5 1.5h-2v3H8.5c-1.1 0-2-.9-2-2v-7c0-.8.7-1.5 1.5-1.5h2.46c.8 0 1.48.55 1.66 1.33L14 16.5z"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                        Projects
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="search-container">
+                <svg class="search-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search reports, projects, team...">
+            </div>
+            
+            <div class="header-actions">
+                <button class="action-button">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                    </svg>
+                    <div class="notification-badge"></div>
+                </button>
+                
+                <button class="action-button">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </button>
+                
+                <div class="user-menu">
+                    <div class="user-avatar">AS</div>
+                    <div class="user-info">
+                        <div class="user-name">Alex Santos</div>
+                        <div class="user-role">Operations Lead</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">Business Overview</h1>
+                <p class="page-subtitle">Monitor key metrics and team activity across your subscription business</p>
+            </div>
+            
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-label">Monthly Recurring Revenue</div>
+                        <div class="kpi-trend">+8.2%</div>
+                    </div>
+                    <div class="kpi-value">$247,850</div>
+                    <div class="kpi-comparison">vs. $229,200 last month</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-label">Active Accounts</div>
+                        <div class="kpi-trend">+12.1%</div>
+                    </div>
+                    <div class="kpi-value">1,247</div>
+                    <div class="kpi-comparison">vs. 1,113 last month</div>
+                </div>
+                
+                <div class="kpi-card warning">
+                    <div class="kpi-header">
+                        <div class="kpi-label">Churn Rate</div>
+                        <div class="kpi-trend negative">+1.2%</div>
+                    </div>
+                    <div class="kpi-value">4.7%</div>
+                    <div class="kpi-comparison">vs. 3.5% last month</div>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <div class="kpi-label">Customer LTV</div>
+                        <div class="kpi-trend">+6.8%</div>
+                    </div>
+                    <div class="kpi-value">$2,847</div>
+                    <div class="kpi-comparison">vs. $2,666 last month</div>
+                </div>
+            </div>
+            
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Chart Panel -->
+                <div class="chart-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Revenue Trends</h2>
+                        <a href="#" class="panel-action">View detailed analytics</a>
+                    </div>
+                    <div class="chart-container">
+                        <svg class="chart-svg" viewBox="0 0 600 280">
+                            <defs>
+                                <linearGradient id="revenueGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--accent-emerald);stop-opacity:0.3"/>
+                                    <stop offset="100%" style="stop-color:var(--accent-emerald);stop-opacity:0"/>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Grid lines -->
+                            <g stroke="var(--border-subtle)" stroke-width="1" opacity="0.3">
+                                <line x1="60" y1="240" x2="580" y2="240"/>
+                                <line x1="60" y1="200" x2="580" y2="200"/>
+                                <line x1="60" y1="160" x2="580" y2="160"/>
+                                <line x1="60" y1="120" x2="580" y2="120"/>
+                                <line x1="60" y1="80" x2="580" y2="80"/>
+                                <line x1="60" y1="40" x2="580" y2="40"/>
+                            </g>
+                            
+                            <!-- Data line -->
+                            <path d="M 60 200 L 120 180 L 180 190 L 240 160 L 300 140 L 360 120 L 420 110 L 480 90 L 540 70" 
+                                  stroke="var(--accent-emerald)" 
+                                  stroke-width="3" 
+                                  fill="none"/>
+                            
+                            <!-- Fill area -->
+                            <path d="M 60 200 L 120 180 L 180 190 L 240 160 L 300 140 L 360 120 L 420 110 L 480 90 L 540 70 L 540 240 L 60 240 Z" 
+                                  fill="url(#revenueGradient)"/>
+                            
+                            <!-- Data points -->
+                            <g fill="var(--accent-emerald)">
+                                <circle cx="60" cy="200" r="4"/>
+                                <circle cx="120" cy="180" r="4"/>
+                                <circle cx="180" cy="190" r="4"/>
+                                <circle cx="240" cy="160" r="4"/>
+                                <circle cx="300" cy="140" r="4"/>
+                                <circle cx="360" cy="120" r="4"/>
+                                <circle cx="420" cy="110" r="4"/>
+                                <circle cx="480" cy="90" r="4"/>
+                                <circle cx="540" cy="70" r="4"/>
+                            </g>
+                            
+                            <!-- Y-axis labels -->
+                            <g fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="12">
+                                <text x="50" y="244" text-anchor="end">$0</text>
+                                <text x="50" y="204" text-anchor="end">$50k</text>
+                                <text x="50" y="164" text-anchor="end">$100k</text>
+                                <text x="50" y="124" text-anchor="end">$150k</text>
+                                <text x="50" y="84" text-anchor="end">$200k</text>
+                                <text x="50" y="44" text-anchor="end">$250k</text>
+                            </g>
+                            
+                            <!-- X-axis labels -->
+                            <g fill="var(--text-tertiary)" font-family="var(--font-body)" font-size="12">
+                                <text x="60" y="260" text-anchor="middle">Jan</text>
+                                <text x="120" y="260" text-anchor="middle">Feb</text>
+                                <text x="180" y="260" text-anchor="middle">Mar</text>
+                                <text x="240" y="260" text-anchor="middle">Apr</text>
+                                <text x="300" y="260" text-anchor="middle">May</text>
+                                <text x="360" y="260" text-anchor="middle">Jun</text>
+                                <text x="420" y="260" text-anchor="middle">Jul</text>
+                                <text x="480" y="260" text-anchor="middle">Aug</text>
+                                <text x="540" y="260" text-anchor="middle">Sep</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Activity Panel -->
+                <div class="activity-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Recent Activity</h2>
+                        <a href="#" class="panel-action">View all</a>
+                    </div>
+                    
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="16" height="16" fill="var(--accent-emerald)" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">Enterprise plan upgraded by TechCorp Inc.</div>
+                                <div class="activity-time">12 minutes ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="16" height="16" fill="var(--accent-azure)" viewBox="0 0 24 24">
+                                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">Q3 revenue report generated</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="16" height="16" fill="var(--accent-amber)" viewBox="0 0 24 24">
+                                    <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2z"/>
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">New team member joined Operations</div>
+                                <div class="activity-time">3 hours ago</div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <svg width="16" height="16" fill="var(--accent-coral)" viewBox="0 0 24 24">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                                </svg>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">Payment failed for GlobalTech subscription</div>
+                                <div class="activity-time">4 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Status Panel -->
+            <div class="status-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Project Status</h2>
+                    <a href="#" class="panel-action">Manage projects</a>
+                </div>
+                
+                <div class="status-grid">
+                    <div class="project-item">
+                        <div class="project-info">
+                            <div class="project-name">Customer Portal Redesign</div>
+                            <div class="project-status">Due in 4 days • Design team</div>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-info">
+                            <div class="project-name">Revenue Analytics Dashboard</div>
+                            <div class="project-status">Due in 2 weeks • Engineering</div>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-info">
+                            <div class="project-name">Mobile App Feature Rollout</div>
+                            <div class="project-status">Overdue • Product team</div>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-fill warning" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-info">
+                            <div class="project-name">API Security Audit</div>
+                            <div class="project-status">Due tomorrow • Security team</div>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate KPI cards on load
+            const kpiCards = document.querySelectorAll('.kpi-card');
+            kpiCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+
+            // Animate chart on load
+            const chartPath = document.querySelector('.chart-svg path[stroke]');
+            if (chartPath) {
+                const length = chartPath.getTotalLength();
+                chartPath.style.strokeDasharray = length;
+                chartPath.style.strokeDashoffset = length;
+                
+                setTimeout(() => {
+                    chartPath.style.transition = 'stroke-dashoffset 2s ease-out';
+                    chartPath.style.strokeDashoffset = 0;
+                }, 500);
+            }
+
+            // Progress bar animations
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach((bar, index) => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 1000 + (index * 200));
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            searchInput.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+
+            // Nav item hover effects
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

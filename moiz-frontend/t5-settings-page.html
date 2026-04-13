@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Premium Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #1a2332;
+            --bg-tertiary: #2a3441;
+            --bg-card: #1e2936;
+            --accent-gold: #f4c242;
+            --accent-gold-dim: #d4a634;
+            --text-primary: #ffffff;
+            --text-secondary: #b4c0d1;
+            --text-muted: #7a8699;
+            --border-color: #3a4553;
+            --border-active: var(--accent-gold);
+            --danger: #ff4757;
+            --danger-bg: #2a1a1d;
+            --success: #2ed573;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --shadow-sharp: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(244, 194, 66, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .sidebar-header {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 300;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            padding: 0 2rem 0.75rem;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 0.75rem 2rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent-gold);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(244, 194, 66, 0.08);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active::before {
+            transform: scaleY(1);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 4rem;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .content-header {
+            margin-bottom: 3rem;
+        }
+
+        .content-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            font-weight: 300;
+        }
+
+        .settings-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .settings-section:nth-child(2) { animation-delay: 0.1s; }
+        .settings-section:nth-child(3) { animation-delay: 0.2s; }
+        .settings-section:nth-child(4) { animation-delay: 0.3s; }
+        .settings-section:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+        }
+
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font: inherit;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(244, 194, 66, 0.1);
+        }
+
+        .form-select {
+            position: relative;
+            display: block;
+        }
+
+        .form-select select {
+            width: 100%;
+            padding: 0.875rem 3rem 0.875rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font: inherit;
+            transition: var(--transition);
+            cursor: pointer;
+            appearance: none;
+        }
+
+        .form-select::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 0.75rem;
+        }
+
+        .form-select select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(244, 194, 66, 0.1);
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            border-radius: 13px;
+        }
+
+        .toggle-slider::before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: var(--text-secondary);
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        input:checked + .toggle-slider::before {
+            transform: translateX(24px);
+            background: var(--bg-primary);
+        }
+
+        /* Radio Groups */
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .radio-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .radio-option-content {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--bg-secondary);
+            transition: var(--transition);
+        }
+
+        .radio-option input:checked + .radio-option-content {
+            border-color: var(--accent-gold);
+            background: rgba(244, 194, 66, 0.08);
+        }
+
+        .radio-option-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .radio-option-description {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-gold-dim);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sharp);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger);
+            border-radius: var(--radius);
+            margin-top: 3rem;
+            overflow: hidden;
+        }
+
+        .danger-zone .section-header {
+            background: linear-gradient(135deg, var(--danger-bg) 0%, #3a1a1d 100%);
+            border-color: var(--danger);
+        }
+
+        .danger-zone .section-title {
+            color: var(--danger);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff3838;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+        }
+
+        /* Toast System */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-soft);
+            transform: translateX(400px);
+            transition: var(--transition);
+            min-width: 300px;
+            position: relative;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .toast-message {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .toast-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.75rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .toast-container {
+                top: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">Settings</h1>
+                <p class="sidebar-subtitle">Customize your experience</p>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">General</div>
+                <button class="nav-item active" data-section="account">Account & Profile</button>
+                <button class="nav-item" data-section="preferences">Preferences</button>
+                <button class="nav-item" data-section="notifications">Notifications</button>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Security</div>
+                <button class="nav-item" data-section="privacy">Privacy & Security</button>
+                <button class="nav-item" data-section="sessions">Active Sessions</button>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Advanced</div>
+                <button class="nav-item" data-section="integrations">Integrations</button>
+                <button class="nav-item" data-section="danger">Danger Zone</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="content-title">Account & Profile</h1>
+                <p class="content-subtitle">Manage your account information and profile settings</p>
+            </div>
+
+            <!-- Account Section -->
+            <section class="settings-section" id="section-account">
+                <div class="section-header">
+                    <h2 class="section-title">Personal Information</h2>
+                    <p class="section-description">Update your basic account details and profile information</p>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" value="Alexandra Chen" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" value="alexandra.chen@company.com" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Job Title</label>
+                        <input type="text" class="form-input" value="Senior Product Designer" placeholder="Enter your job title">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Time Zone</label>
+                        <div class="form-select">
+                            <select>
+                                <option>Pacific Standard Time (PST)</option>
+                                <option>Eastern Standard Time (EST)</option>
+                                <option>Central European Time (CET)</option>
+                                <option>Japan Standard Time (JST)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preferences Section -->
+            <section class="settings-section" id="section-preferences">
+                <div class="section-header">
+                    <h2 class="section-title">Interface Preferences</h2>
+                    <p class="section-description">Customize how you interact with the application</p>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <div class="toggle-group">
+                            <div>
+                                <label class="form-label">Dark Mode</label>
+                                <div class="form-description">Use dark theme across the application</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="toggle-group">
+                            <div>
+                                <label class="form-label">Compact Layout</label>
+                                <div class="form-description">Reduce spacing for higher information density</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Language</label>
+                        <div class="form-select">
+                            <select>
+                                <option>English (US)</option>
+                                <option>English (UK)</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                                <option>German</option>
+                                <option>Japanese</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section class="settings-section" id="section-notifications">
+                <div class="section-header">
+                    <h2 class="section-title">Notification Preferences</h2>
+                    <p class="section-description">Choose how and when you want to be notified</p>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label class="form-label">Notification Method</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="notification-method" value="email" checked>
+                                <div class="radio-option-content">
+                                    <div class="radio-option-title">Email Only</div>
+                                    <div class="radio-option-description">Receive notifications via email</div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="notification-method" value="push">
+                                <div class="radio-option-content">
+                                    <div class="radio-option-title">Push Only</div>
+                                    <div class="radio-option-description">Receive browser push notifications</div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="notification-method" value="both">
+                                <div class="radio-option-content">
+                                    <div class="radio-option-title">Both</div>
+                                    <div class="radio-option-description">Email and push notifications</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="toggle-group">
+                            <div>
+                                <label class="form-label">Marketing Communications</label>
+                                <div class="form-description">Receive updates about new features and promotions</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="toggle-group">
+                            <div>
+                                <label class="form-label">Weekly Digest</label>
+                                <div class="form-description">Receive a weekly summary of your activity</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danger Zone -->
+            <section class="settings-section danger-zone" id="section-danger">
+                <div class="section-header">
+                    <h2 class="section-title">Danger Zone</h2>
+                    <p class="section-description">Irreversible and destructive actions</p>
+                </div>
+                <div class="section-content">
+                    <div class="form-group">
+                        <label class="form-label">Delete Account</label>
+                        <div class="form-description">Once you delete your account, there is no going back. Please be certain.</div>
+                        <button class="btn btn-danger" onclick="confirmDelete()">Delete My Account</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="saveSettings()">Save Changes</button>
+                <button class="btn btn-secondary" onclick="cancelChanges()">Cancel</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.settings-section');
+        const contentTitle = document.querySelector('.content-title');
+        const contentSubtitle = document.querySelector('.content-subtitle');
+
+        const sectionData = {
+            account: {
+                title: 'Account & Profile',
+                subtitle: 'Manage your account information and profile settings',
+                sections: ['section-account']
+            },
+            preferences: {
+                title: 'Preferences',
+                subtitle: 'Customize your interface and application behavior',
+                sections: ['section-preferences']
+            },
+            notifications: {
+                title: 'Notifications',
+                subtitle: 'Control how and when you receive notifications',
+                sections: ['section-notifications']
+            },
+            privacy: {
+                title: 'Privacy & Security',
+                subtitle: 'Manage your privacy settings and security preferences',
+                sections: []
+            },
+            sessions: {
+                title: 'Active Sessions',
+                subtitle: 'View and manage your active login sessions',
+                sections: []
+            },
+            integrations: {
+                title: 'Integrations',
+                subtitle: 'Connect with external services and applications',
+                sections: []
+            },
+            danger: {
+                title: 'Danger Zone',
+                subtitle: 'Irreversible and destructive actions',
+                sections: ['section-danger']
+            }
+        };
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+
+                // Get section data
+                const sectionKey = item.dataset.section;
+                const data = sectionData[sectionKey];
+
+                // Update header
+                contentTitle.textContent = data.title;
+                contentSubtitle.textContent = data.subtitle;
+
+                // Show/hide sections
+                sections.forEach(section => {
+                    if (data.sections.includes(section.id)) {
+                        section.style.display = 'block';
+                        section.style.animation = 'none';
+                        section.offsetHeight; // Trigger reflow
+                        section.style.animation = 'slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Toast System
+        function showToast(title, message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-title">${title}</div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // Settings Actions
+        function saveSettings() {
+            // Simulate save delay
+            setTimeout(() => {
+                showToast('Settings Saved', 'Your preferences have been successfully updated.', 'success');
+            }, 500);
+        }
+
+        function cancelChanges() {
+            showToast('Changes Discarded', 'All unsaved changes have been discarded.', 'error');
+        }
+
+        function confirmDelete() {
+            if (confirm('Are you absolutely sure you want to delete your account? This action cannot be undone.')) {
+                showToast('Account Deletion', 'Account deletion process initiated. You will receive a confirmation email.', 'error');
+            }
+        }
+
+        // Initialize default view
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show account section by default
+            sections.forEach(section => {
+                if (section.id === 'section-account') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Form interactions
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('change', () => {
+                // Add unsaved changes indicator
+                document.querySelectorAll('.btn-primary').forEach(btn => {
+                    if (!btn.textContent.includes('*')) {
+                        btn.textContent = '* ' + btn.textContent;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

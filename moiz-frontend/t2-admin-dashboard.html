@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-50: #E6F3F0;
+            --primary-100: #B3DDD5;
+            --primary-200: #80C7BA;
+            --primary-300: #4DB19E;
+            --primary-400: #26A085;
+            --primary-500: #16A085;
+            --primary-600: #138F75;
+            --primary-700: #0F6B59;
+            --primary-800: #0C4F42;
+            --primary-900: #083329;
+            
+            --accent-400: #F39C12;
+            --accent-500: #E67E22;
+            --accent-600: #D35400;
+            
+            --neutral-50: #F8FAFC;
+            --neutral-100: #F1F5F9;
+            --neutral-200: #E2E8F0;
+            --neutral-300: #CBD5E1;
+            --neutral-400: #94A3B8;
+            --neutral-500: #64748B;
+            --neutral-600: #475569;
+            --neutral-700: #334155;
+            --neutral-800: #1E293B;
+            --neutral-900: #0F172A;
+            
+            --bg-primary: var(--neutral-50);
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: var(--neutral-100);
+            --text-primary: var(--neutral-900);
+            --text-secondary: var(--neutral-600);
+            --text-tertiary: var(--neutral-500);
+            --border-color: var(--neutral-200);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: var(--neutral-900);
+            --bg-secondary: var(--neutral-800);
+            --bg-tertiary: var(--neutral-800);
+            --text-primary: var(--neutral-100);
+            --text-secondary: var(--neutral-300);
+            --text-tertiary: var(--neutral-400);
+            --border-color: var(--neutral-700);
+            --glass-bg: rgba(30, 41, 59, 0.8);
+            --glass-border: rgba(148, 163, 184, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: linear-gradient(135deg, var(--primary-700), var(--primary-800));
+            padding: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="70" r="1" fill="rgba(255,255,255,0.06)"/><circle cx="70" cy="80" r="2.5" fill="rgba(255,255,255,0.04)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .logo {
+            padding: 0 2rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .logo h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-400), var(--accent-500));
+            border-radius: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            transition: left 0.3s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link:hover {
+            transform: translateX(4px);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.75rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(22, 160, 133, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(243, 156, 18, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-left p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .toggle-btn:hover {
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .kpi-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+        }
+
+        .kpi-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .trend-up { color: #10B981; }
+        .trend-down { color: #EF4444; }
+
+        .kpi-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .kpi-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Chart and Table Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chart-period {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 0.25rem;
+        }
+
+        .period-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .period-btn.active {
+            background: white;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        #lineChart {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+        }
+
+        /* Activity Table */
+        .activity-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .view-all {
+            color: var(--primary-500);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .view-all:hover {
+            color: var(--primary-600);
+            transform: translateX(2px);
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(22, 160, 133, 0.05);
+            margin: 0 -1rem;
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-text {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .activity-time {
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+        }
+
+        .activity-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        /* Staggered animation delays */
+        .kpi-card:nth-child(1) { animation-delay: 0.1s; }
+        .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+        .kpi-card:nth-child(3) { animation-delay: 0.3s; }
+        .kpi-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar animate-slide-in">
+            <div class="logo">
+                <h1>LuxeAnalytics</h1>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                            </svg>
+                            Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Reports
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                            </svg>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header animate-fade-in">
+                <div class="header-left">
+                    <h2>Welcome back, Alex</h2>
+                    <p>Here's what's happening with your business today.</p>
+                </div>
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <button class="toggle-btn" id="themeIcon">🌙</button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card animate-slide-up">
+                    <div class="kpi-header">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-trend trend-up">
+                            ↗ +12.5%
+                        </div>
+                    </div>
+                    <div class="kpi-value">$47,582</div>
+                    <div class="kpi-label">Total Revenue</div>
+                </div>
+
+                <div class="kpi-card animate-slide-up">
+                    <div class="kpi-header">
+                        <div class="kpi-icon">👥</div>
+                        <div class="kpi-trend trend-up">
+                            ↗ +8.2%
+                        </div>
+                    </div>
+                    <div class="kpi-value">2,847</div>
+                    <div class="kpi-label">Active Users</div>
+                </div>
+
+                <div class="kpi-card animate-slide-up">
+                    <div class="kpi-header">
+                        <div class="kpi-icon">📦</div>
+                        <div class="kpi-trend trend-down">
+                            ↘ -3.1%
+                        </div>
+                    </div>
+                    <div class="kpi-value">1,249</div>
+                    <div class="kpi-label">Orders</div>
+                </div>
+
+                <div class="kpi-card animate-slide-up">
+                    <div class="kpi-header">
+                        <div class="kpi-icon">⚡</div>
+                        <div class="kpi-trend trend-up">
+                            ↗ +15.3%
+                        </div>
+                    </div>
+                    <div class="kpi-value">94.8%</div>
+                    <div class="kpi-label">Conversion Rate</div>
+                </div>
+            </div>
+
+            <!-- Chart and Activity Grid -->
+            <div class="content-grid">
+                <!-- Chart Container -->
+                <div class="chart-container animate-slide-up">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Trend</h3>
+                        <div class="chart-period">
+                            <button class="period-btn active" onclick="updateChart('7d')">7D</button>
+                            <button class="period-btn" onclick="updateChart('30d')">30D</button>
+                            <button class="period-btn" onclick="updateChart('90d')">90D</button>
+                        </div>
+                    </div>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-container animate-slide-up">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Recent Activity</h3>
+                        <a href="#" class="view-all">View all</a>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-avatar">JD</div>
+                            <div class="activity-details">
+                                <div class="activity-text">John Doe completed payment</div>
+                                <div class="activity-time">2 minutes ago</div>
+                            </div>
+                            <div class="activity-status status-completed">Completed</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-avatar">SM</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Sarah Miller signed up</div>
+                                <div class="activity-time">15 minutes ago</div>
+                            </div>
+                            <div class="activity-status status-pending">Pending</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-avatar">RJ</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Robert Johnson updated profile</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                            <div class="activity-status status-completed">Completed</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-avatar">LW</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Lisa Wang failed payment</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                            <div class="activity-status status-failed">Failed</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-avatar">MK</div>
+                            <div class="activity-details">
+                                <div class="activity-text">Mike Kim downloaded report</div>
+                                <div class="activity-time">3 hours ago</div>
+                            </div>
+                            <div class="activity-status status-completed">Completed</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        // Chart Implementation
+        class LineChart {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.data = [];
+                this.labels = [];
+                this.padding = 40;
+                this.animationProgress = 0;
+                this.resize();
+                this.setupData();
+                this.animate();
+            }
+
+            resize() {
+                const rect = this.canvas.getBoundingClientRect();
+                this.canvas.width = rect.width * window.devicePixelRatio;
+                this.canvas.height = rect.height * window.devicePixelRatio;
+                this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+                this.width = rect.width;
+                this.height = rect.height;
+                this.chartWidth = this.width - this.padding * 2;
+                this.chartHeight = this.height - this.padding * 2;
+            }
+
+            setupData() {
+                const datasets = {
+                    '7d': [42000, 45000, 41000, 48000, 52000, 49000, 47582],
+                    '30d': Array.from({length: 30}, (_, i) => 40000 + Math.random() * 15000),
+                    '90d': Array.from({length: 90}, (_, i) => 35000 + Math.random() * 20000)
+                };
+                
+                this.currentPeriod = '7d';
+                this.data = datasets[this.currentPeriod];
+                this.labels = this.data.map((_, i) => `Day ${i + 1}`);
+                this.maxValue = Math.max(...this.data);
+                this.minValue = Math.min(...this.data);
+            }
+
+            drawGrid() {
+                this.ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim();
+                this.ctx.lineWidth = 1;
+                this.ctx.globalAlpha = 0.3;
+
+                // Horizontal grid lines
+                for (let i = 0; i <= 5; i++) {
+                    const y = this.padding + (this.chartHeight / 5) * i;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(this.padding, y);
+                    this.ctx.lineTo(this.padding + this.chartWidth, y);
+                    this.ctx.stroke();
+                }
+
+                this.ctx.globalAlpha = 1;
+            }
+
+            drawLine() {
+                const gradient = this.ctx.createLinearGradient(0, this.padding, 0, this.padding + this.chartHeight);
+                gradient.addColorStop(0, 'rgba(22, 160, 133, 0.8)');
+                gradient.addColorStop(1, 'rgba(22, 160, 133, 0.1)');
+
+                // Draw filled area
+                this.ctx.beginPath();
+                this.data.forEach((value, index) => {
+                    const x = this.padding + (this.chartWidth / (this.data.length - 1)) * index * this.animationProgress;
+                    const y = this.padding + this.chartHeight - ((value - this.minValue) / (this.maxValue - this.minValue)) * this.chartHeight;
+                    
+                    if (index === 0) {
+                        this.ctx.moveTo(x, this.padding + this.chartHeight);
+                        this.ctx.lineTo(x, y);
+                    } else {
+                        this.ctx.lineTo(x, y);
+                    }
+                    
+                    if (index === Math.floor((this.data.length - 1) * this.animationProgress)) {
+                        this.ctx.lineTo(x, this.padding + this.chartHeight);
+                        this.ctx.closePath();
+                        this.ctx.fillStyle = gradient;
+                        this.ctx.fill();
+                    }
+                });
+
+                // Draw line
+                this.ctx.beginPath();
+                this.ctx.strokeStyle = 'rgba(22, 160, 133, 1)';
+                this.ctx.lineWidth = 3;
+                this.ctx.lineCap = 'round';
+                this.ctx.lineJoin = 'round';
+
+                this.data.forEach((value, index) => {
+                    if (index <= (this.data.length - 1) * this.animationProgress) {
+                        const x = this.padding + (this.chartWidth / (this.data.length - 1)) * index;
+                        const y = this.padding + this.chartHeight - ((value - this.minValue) / (this.maxValue - this.minValue)) * this.chartHeight;
+                        
+                        if (index === 0) {
+                            this.ctx.moveTo(x, y);
+                        } else {
+                            this.ctx.lineTo(x, y);
+                        }
+                    }
+                });
+                this.ctx.stroke();
+
+                // Draw points
+                this.data.forEach((value, index) => {
+                    if (index <= (this.data.length - 1) * this.animationProgress) {
+                        const x = this.padding + (this.chartWidth / (this.data.length - 1)) * index;
+                        const y = this.padding + this.chartHeight - ((value - this.minValue) / (this.maxValue - this.minValue)) * this.chartHeight;
+                        
+                        this.ctx.beginPath();
+                        this.ctx.arc(x, y, 4, 0, Math.PI * 2);
+                        this.ctx.fillStyle = '#16A085';
+                        this.ctx.fill();
+                        this.ctx.strokeStyle = '#ffffff';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.stroke();
+                    }
+                });
+            }
+
+            animate() {
+                this.ctx.clearRect(0, 0, this.width, this.height);
+                
+                if (this.animationProgress < 1) {
+                    this.animationProgress += 0.02;
+                    if (this.animationProgress > 1) this.animationProgress = 1;
+                }
+
+                this.drawGrid();
+                this.drawLine();
+
+                requestAnimationFrame(() => this.animate());
+            }
+
+            updateData(period) {
+                this.animationProgress = 0;
+                this.currentPeriod = period;
+                this.setupData();
+            }
+        }
+
+        // Initialize chart
+        const chart = new LineChart(document.getElementById('lineChart'));
+
+        // Handle chart period buttons
+        function updateChart(period) {
+            document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            chart.updateData(period);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            chart.resize();
+        });
+
+        // Add smooth loading animations
+        window.addEventListener('load', () => {
+            // Stagger animations for cards
+            const cards = document.querySelectorAll('.kpi-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Add hover effects to activity items
+        document.querySelectorAll('.activity-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(4px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.kpi-card, .chart-container, .activity-container').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
